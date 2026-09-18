@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: voxa-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: voxa
+    ports:
+      - "5444:5432"
+    volumes:
+      - voxa-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d voxa"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  voxa-pgdata:
