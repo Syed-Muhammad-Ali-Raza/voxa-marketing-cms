@@ -1,8 +1,10 @@
 import { Router } from 'express';
 import { z } from 'zod';
 import { blogController } from '../controllers/blog.controller';
+import { chatController } from '../controllers/chat.controller';
 import { contactController } from '../controllers/contact.controller';
 import { createResourceController } from '../controllers/content.controller';
+import { llmController } from '../controllers/llm.controller';
 import { statsController } from '../controllers/stats.controller';
 import { requireAdmin } from '../middleware/auth';
 import { validate } from '../middleware/validate';
@@ -24,6 +26,13 @@ const resource = (delegate: any, schema: z.ZodObject<any, any, any, any>, path: 
 };
 
 router.get('/stats', statsController);
+
+// AI assistant index
+router.post('/reindex', chatController.reindex);
+
+// AI assistant LLM model selection
+router.get('/llm/models', llmController.list);
+router.post('/llm/model', llmController.save);
 
 // Blog routes
 router.get('/blogs', blogController.listAll);

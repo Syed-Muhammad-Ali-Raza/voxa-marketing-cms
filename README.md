@@ -93,12 +93,6 @@ npm run dev                  # http://localhost:5173
 
 Vite proxies `/api/*` to `http://localhost:5000`, so there are no CORS issues in development.
 
-### Admin credentials (seeded)
-
-```
-Email:    admin@voxa.ai
-Password: Admin@123
-```
 
 Sign in at `http://localhost:5173/admin/login`.
 

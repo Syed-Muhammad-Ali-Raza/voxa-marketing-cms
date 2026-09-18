@@ -86,3 +86,24 @@ model ContactMessage {
   read      Boolean  @default(false)
   createdAt DateTime @default(now())
 }
+
+model Chunk {
+  id        Int      @id @default(autoincrement())
+  content   String
+  title     String
+  source    String
+  sourceId  Int?
+  url       String
+  embedding Float[]
+  createdAt DateTime @default(now())
+
+  @@index([source])
+}
+
+model Setting {
+  id        Int      @id @default(autoincrement())
+  key       String   @unique
+  value     String
+  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now())
+}

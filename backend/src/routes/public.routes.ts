@@ -1,8 +1,10 @@
 import { Router } from 'express';
 import { blogController } from '../controllers/blog.controller';
+import { chatController } from '../controllers/chat.controller';
 import { contactController } from '../controllers/contact.controller';
 import { createResourceController } from '../controllers/content.controller';
 import { validate } from '../middleware/validate';
+import { chatSchema } from '../validators/chat.validator';
 import { contactSchema } from '../validators/contact.validator';
 import { prisma } from '../lib/prisma';
 
@@ -22,5 +24,6 @@ router.get('/testimonials', testimonials.list);
 router.get('/faqs', faqs.list);
 
 router.post('/contact', validate(contactSchema), contactController.submit);
+router.post('/chat', validate(chatSchema), chatController.ask);
 
 export default router;

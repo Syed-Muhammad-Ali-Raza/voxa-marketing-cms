@@ -1,10 +1,13 @@
 import type {
   Blog,
+  ChatResponse,
   ContactMessage,
   DashboardStats,
   Faq,
   Feature,
+  LlmModelsResponse,
   PricingPlan,
+  ReindexResponse,
   Testimonial,
   User,
 } from '../types';
@@ -20,6 +23,8 @@ export const contentApi = {
   faqs: () => api.get<Faq[]>('/faqs').then((r) => r.data),
   contact: (payload: { name: string; email: string; company?: string; message: string }) =>
     api.post('/contact', payload).then((r) => r.data),
+  chat: (message: string) =>
+    api.post<ChatResponse>('/chat', { message }).then((r) => r.data),
   login: (payload: { email: string; password: string }) =>
     api.post<{ token: string; user: User }>('/auth/login', payload).then((r) => r.data),
 };
@@ -27,6 +32,9 @@ export const contentApi = {
 /** Authenticated admin CMS API. `path` is a resource name like "features" or "blogs". */
 export const adminApi = {
   stats: () => api.get<DashboardStats>('/admin/stats').then((r) => r.data),
+  reindex: () => api.post<ReindexResponse>('/admin/reindex').then((r) => r.data),
+  llmModels: () => api.get<LlmModelsResponse>('/admin/llm/models').then((r) => r.data),
+  setLlmModel: (model: string) => api.post('/admin/llm/model', { model }).then((r) => r.data),
   list: <T>(path: string) => api.get<T[]>(`/admin/${path}`).then((r) => r.data),
   create: (path: string, data: Record<string, unknown>) =>
     api.post(`/admin/${path}`, data).then((r) => r.data),

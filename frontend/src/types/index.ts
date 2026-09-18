@@ -64,6 +64,37 @@ export interface ContactMessage {
   createdAt: string;
 }
 
+export interface ChatSource {
+  title: string;
+  url: string;
+  source: string;
+  score: number;
+}
+
+export interface ChatResponse {
+  answer: string;
+  mode: 'generated' | 'retrieval';
+  sources: ChatSource[];
+}
+
+export interface ReindexResponse {
+  ok: boolean;
+  chunks: number;
+}
+
+export interface LlmModelInfo {
+  id: string;
+  name: string;
+  context: number;
+  free: boolean;
+}
+
+export interface LlmModelsResponse {
+  current: string;
+  enabled: boolean;
+  models: LlmModelInfo[];
+}
+
 export interface DashboardStats {
   blogs: number;
   features: number;

@@ -29,6 +29,28 @@ export const useContactMutation = () =>
     mutationFn: (payload: Parameters<typeof contentApi.contact>[0]) => contentApi.contact(payload),
   });
 
+export const useChatMutation = () =>
+  useMutation({ mutationFn: (message: string) => contentApi.chat(message) });
+
+export const useReindexMutation = () =>
+  useMutation({ mutationFn: () => adminApi.reindex() });
+
+export const useLlmModels = () =>
+  useQuery({ queryKey: ['llm-models'] as const, queryFn: adminApi.llmModels });
+
+export const useSetLlmModel = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (model: string) => adminApi.setLlmModel(model),
+    onSuccess: (result) => {
+      queryClient.setQueryData(['llm-models'], (old: unknown) => {
+        if (old && typeof old === 'object' && 'current' in old) return { ...old, current: result.current };
+        return old;
+      });
+    },
+  });
+};
+
 /** Admin CMS */
 export const useStats = () => useQuery({ queryKey: keys.stats, queryFn: adminApi.stats });
 

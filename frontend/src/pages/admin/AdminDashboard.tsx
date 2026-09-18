@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, FileText, HelpCircle, Inbox, Puzzle, Quote, Receipt } from 'lucide-react';
-import { useMessages, useStats } from '../../hooks/useContent';
+import { ArrowUpRight, Bot, Check, FileText, HelpCircle, Inbox, Loader2, Puzzle, Quote, Receipt } from 'lucide-react';
+import { useLlmModels, useMessages, useReindexMutation, useSetLlmModel, useStats } from '../../hooks/useContent';
 import { Spinner } from '../../components/ui/Spinner';
 import { formatDate } from '../../lib/format';
+import { apiErrorMessage } from '../../lib/api';
 
 const cards = [
   { key: 'blogs', label: 'Blog posts', icon: FileText, to: '/admin/blogs', color: 'from-violet-500 to-indigo-600' },
@@ -12,9 +13,21 @@ const cards = [
   { key: 'faqs', label: 'FAQs', icon: HelpCircle, to: '/admin/faqs', color: 'from-cyan-500 to-blue-600' },
 ] as const;
 
+const niceContext = (tokens: number) => {
+  if (tokens >= 1_000_000) return '1M ctx';
+  if (tokens >= 1_000) return `${Math.round(tokens / 1000)}K ctx`;
+  return `${tokens} ctx`;
+};
+
 export function AdminDashboard() {
   const { data: stats, isLoading } = useStats();
   const { data: messages } = useMessages();
+  const reindex = useReindexMutation();
+  const { data: llm, isLoading: llmLoading } = useLlmModels();
+  const saveModel = useSetLlmModel();
+
+  const currentModel = llm?.current ?? '';
+  const currentNotListed = currentModel && !llm?.models.some((m) => m.id === currentModel);
 
   return (
     <div>
@@ -43,6 +56,80 @@ export function AdminDashboard() {
                 Open inbox <ArrowUpRight size={15} />
               </Link>
             </div>
+          </div>
+
+          <div className="mt-6 rounded-xl border border-violet-100 bg-gradient-to-r from-violet-50 to-fuchsia-50 p-5">
+            <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
+              <div className="flex items-start gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 text-white">
+                  <Bot size={19} />
+                </span>
+                <div>
+                  <p className="text-sm font-semibold text-zinc-900">AI website assistant</p>
+                  <p className="text-sm text-zinc-500">
+                    Choose the free LLM model for chat answers and keep the knowledge base in sync.
+                  </p>
+                  {!llm?.enabled && llm ? (
+                    <p className="text-xs text-amber-600">
+                      No LLM API key configured — answers are offline excerpts. Add{' '}
+                      <code className="rounded bg-white/70 px-1 py-0.5 text-[11px]">LLM_API_KEY</code> in
+                      backend/.env to enable generated answers.
+                    </p>
+                  ) : null}
+                </div>
+              </div>
+
+              <div className="flex flex-1 flex-wrap items-center gap-3 lg:justify-end">
+                <label className="flex items-center gap-2 text-sm text-zinc-600">
+                  Model
+                  <select
+                    value={currentModel}
+                    disabled={saveModel.isPending || llmLoading}
+                    onChange={(e) => saveModel.mutate(e.target.value)}
+                    className="max-w-64 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 outline-none transition-colors focus:border-violet-400 disabled:opacity-60"
+                  >
+                    {llmLoading && <option value="">Loading models…</option>}
+                    {!llmLoading && currentNotListed && (
+                      <option value={currentModel}>{currentModel} (current)</option>
+                    )}
+                    {(llm?.models ?? []).map((model) => (
+                      <option key={model.id} value={model.id}>
+                        {model.name} · {niceContext(model.context)}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+
+                {saveModel.isSuccess && (
+                  <span className="inline-flex items-center gap-1 text-sm font-medium text-emerald-600">
+                    <Check size={14} /> Saved
+                  </span>
+                )}
+                {saveModel.isError && (
+                  <span className="text-sm font-medium text-red-600">
+                    {apiErrorMessage(saveModel.error)}
+                  </span>
+                )}
+
+                <button
+                  onClick={() => reindex.mutate()}
+                  disabled={reindex.isPending}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-violet-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-violet-500 disabled:opacity-50"
+                >
+                  {reindex.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Reindex'}
+                </button>
+              </div>
+            </div>
+            {reindex.isSuccess && (
+              <p className="mt-3 text-sm font-medium text-emerald-600">
+                Indexed {reindex.data?.chunks} chunks into the knowledge base.
+              </p>
+            )}
+            {reindex.isError && (
+              <p className="mt-3 text-sm font-medium text-red-600">
+                {apiErrorMessage(reindex.error)}
+              </p>
+            )}
           </div>
 
           <div className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-5">
