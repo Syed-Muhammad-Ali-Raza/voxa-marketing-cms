@@ -39,7 +39,7 @@ export function About() {
     <>
       <PageHeader
         eyebrow="About"
-        title="The phone is the last great customer experience — we're fixing it"
+        title="The phone is the last great customer experience. We're fixing it."
         subtitle="Voxa was founded in 2024 by a team of voice, ML and call-center refugees who were tired of bad phone menus."
       />
 
@@ -47,12 +47,12 @@ export function About() {
         <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
           <Reveal>
             <p className="text-lg leading-relaxed text-muted">
-              Every business that relies on the phone loses customers daily — to voicemail, to hold music, to
+              Every business that relies on the phone loses customers daily to voicemail, hold music, and
               confusing IVR trees. Meanwhile the technology to talk to machines naturally has arrived.
             </p>
             <p className="mt-4 text-lg leading-relaxed text-muted">
-              We built Voxa so any business — two people or two thousand — can deploy an agent that answers like
-              the best person on their team, every single time.
+              We built Voxa so any business, from two people to two thousand, can deploy an agent that answers
+              like the best person on their team, every single time.
             </p>
           </Reveal>
           <Reveal delay={0.1}>

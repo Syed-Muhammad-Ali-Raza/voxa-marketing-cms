@@ -71,7 +71,7 @@ export function AdminDashboard() {
                   </p>
                   {!llm?.enabled && llm ? (
                     <p className="font-mono text-[11px] leading-relaxed text-navy">
-                      No LLM API key configured — answers are offline excerpts. Add{' '}
+                      No LLM API key configured. Answers are offline excerpts. Add{' '}
                       <code className="rounded border border-line bg-paper px-1 py-0.5 text-[11px]">LLM_API_KEY</code> in
                       backend/.env to enable generated answers.
                     </p>

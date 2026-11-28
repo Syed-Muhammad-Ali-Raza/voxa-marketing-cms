@@ -14,7 +14,7 @@ export function ProductDemo() {
     <Section
       eyebrow="Product demo"
       title="Watch it handle real conversations"
-      subtitle="Every metric you care about — calls, sentiment, resolution rate and cost per interaction — is one click away."
+      subtitle="Every metric you care about, including calls, sentiment, resolution rate, and cost per interaction, is one click away."
     >
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-center lg:gap-14">
         <Reveal>

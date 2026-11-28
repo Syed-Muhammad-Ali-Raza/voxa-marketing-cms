@@ -6,13 +6,13 @@ import { getLlmModel, listLlmModels, setLlmModel } from '../services/llm.service
 const modelSchema = z.object({ model: z.string().trim().min(1, 'Model is required') });
 
 export const llmController = {
-  /** GET — list current model + candidate free models for the admin dropdown. */
+  /** GET: list current model + candidate free models for the admin dropdown. */
   list: asyncHandler(async (_req, res) => {
     const [current, models] = await Promise.all([getLlmModel(), listLlmModels()]);
     res.json({ current, enabled: llmEnabled, models });
   }),
 
-  /** POST — persist the admin-chosen generation model. */
+  /** POST: persist the admin-chosen generation model. */
   save: asyncHandler(async (req, res, next) => {
     const parsed = modelSchema.safeParse(req.body);
     if (!parsed.success) {

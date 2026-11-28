@@ -36,7 +36,7 @@ const buildPayload = (config: ResourceConfig, values: Record<string, unknown>): 
 
 const CellValue = ({ value }: { value: unknown }) => {
   if (value === null || value === undefined || value === '') {
-    return <span className="text-line-strong">—</span>;
+    return <span className="text-line-strong">N/A</span>;
   }
   if (typeof value === 'boolean') {
     return value ? (

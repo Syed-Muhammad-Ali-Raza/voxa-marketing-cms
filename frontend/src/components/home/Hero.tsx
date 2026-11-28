@@ -36,7 +36,7 @@ export function Hero() {
             className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg"
           >
             Voxa answers every call with human-sounding AI agents that book appointments,
-            qualify leads and support customers — instantly, in any language, 24/7.
+            qualify leads and support customers instantly, in any language, 24/7.
           </motion.p>
 
           <motion.div
@@ -75,7 +75,7 @@ export function Hero() {
               <span className="h-2 w-2 rounded-full border border-line-strong bg-paper" />
               <span className="h-2 w-2 rounded-full border border-line-strong bg-paper" />
               <span className="ml-2 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
-                <Phone size={12} /> Incoming call — Support line
+                <Phone size={12} /> Incoming call: Support line
               </span>
             </div>
             <div className="border-b border-line px-5 py-6">
@@ -95,7 +95,7 @@ export function Hero() {
                 <span className="h-1.5 w-1.5 rounded-full bg-navy" />
                 Transcribing…
               </div>
-              <p className="mt-2 text-sm text-muted">“Hi! I'd like to book a refund, please—”</p>
+              <p className="mt-2 text-sm text-muted">“Hi! I'd like to book a refund, please...”</p>
             </div>
           </div>
         </motion.div>

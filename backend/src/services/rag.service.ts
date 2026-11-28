@@ -83,7 +83,7 @@ async function contentBlocks(): Promise<Block[]> {
     const perks = (plan.features as string[]).join('; ');
     blocks.push({
       title: `${plan.name} pricing plan`,
-      content: `${plan.name} — $${plan.price}/${plan.period}. ${plan.description}. Included features: ${perks}.`,
+      content: `${plan.name}: $${plan.price}/${plan.period}. ${plan.description}. Included features: ${perks}.`,
       source: 'pricing',
       sourceId: plan.id,
       url: '/pricing',
@@ -167,7 +167,7 @@ const toSources = (hits: Array<ChunkRow & { score: number }>): ChatSource[] =>
 function excerptAnswer(hits: Array<ChunkRow & { score: number }>): string {
   const top = hits[0];
   if (!top) {
-    return "I couldn't find that in Voxa's content. Our team can help — try the contact page.";
+    return "I couldn't find that in Voxa's content. Our team can help. Try the contact page.";
   }
   const snippet = top.content.split(/(?<=[.!?])\s+/).slice(0, 2).join(' ');
   return `Best match from "${top.title}":\n\n${snippet}`;

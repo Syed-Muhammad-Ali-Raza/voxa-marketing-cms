@@ -102,7 +102,7 @@ export function ChatWidget() {
               {messages.length === 0 && (
                 <div className="space-y-4">
                   <div className="card-muted px-4 py-3 text-sm leading-relaxed text-deep">
-                    Hi! Ask me anything about Voxa — pricing, features, how it handles calls.
+                    Hi! Ask me anything about Voxa: pricing, features, or how it handles calls.
                   </div>
                   <div className="flex flex-col gap-2">
                     {suggestions.map((suggestion) => (

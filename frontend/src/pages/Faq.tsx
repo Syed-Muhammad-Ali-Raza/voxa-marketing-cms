@@ -13,7 +13,7 @@ export function Faq() {
       <PageHeader
         eyebrow="FAQ"
         title="Answers, before you even ask"
-        subtitle="Can't find what you're looking for? Reach out — a real person answers."
+        subtitle="Can't find what you're looking for? Reach out, and a real person answers."
       />
       <Section className="bg-mist/40">
         {isLoading ? <Spinner /> : <FaqAccordion items={data ?? []} />}

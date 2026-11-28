@@ -17,7 +17,7 @@ dist
 dist-ssr
 *.tsbuildinfo
 
-# Environment — keep local values out of version control
+# Environment: keep local values out of version control
 .env
 .env.*
 !.env.example

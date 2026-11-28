@@ -2,7 +2,7 @@
   "name": "voxa-server",
   "version": "1.0.0",
   "private": true,
-  "description": "Voxa SaaS — CMS API (Express + TypeScript + Prisma)",
+  "description": "Voxa SaaS: CMS API (Express + TypeScript + Prisma)",
   "main": "dist/index.js",
   "scripts": {
     "dev": "tsx watch src/index.ts",

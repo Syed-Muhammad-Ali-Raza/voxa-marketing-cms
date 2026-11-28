@@ -29,7 +29,7 @@ async function main() {
       data: [
         {
           title: 'Natural Conversations',
-          description: 'LLM-powered voice agents that understand context, intent and tone — and respond like a human.',
+          description: 'LLM-powered voice agents that understand context, intent and tone, and respond like a human.',
           icon: 'MessageSquareText',
           order: 1,
         },
@@ -136,11 +136,11 @@ async function main() {
     await prisma.faq.createMany({
       data: [
         { question: 'How fast can I deploy my first voice agent?', answer: 'Most customers deploy a production-grade agent in under a day. You can test a demo agent live right after creating your account.', order: 1 },
-        { question: 'What does Voxa cost?', answer: 'Plans start at $29/month for 200 call minutes. Every plan includes a free trial — no credit card required to get started.', order: 2 },
+        { question: 'What does Voxa cost?', answer: 'Plans start at $29/month for 200 call minutes. Every plan includes a free trial, with no credit card required to get started.', order: 2 },
         { question: 'Which channels does Voxa support?', answer: 'Voxa runs on traditional phone lines, your website and WhatsApp. A single agent can handle all three simultaneously.', order: 3 },
         { question: 'Can Voxa hand off to a human?', answer: 'Yes. When a caller asks for a person or the agent detects a complex situation, it transfers the call with full conversation context.', order: 4 },
         { question: 'Is my customer data safe?', answer: 'Absolutely. Voxa is SOC 2 Type II compliant, GDPR-ready, and all audio and transcripts are encrypted in transit and at rest.', order: 5 },
-        { question: 'Do I need engineers to use it?', answer: 'No. Build agents from a friendly visual builder with our official OpenAI, Azure and Anthropic LLM integrations — no code required.', order: 6 },
+        { question: 'Do I need engineers to use it?', answer: 'No. Build agents from a friendly visual builder with our official OpenAI, Azure and Anthropic LLM integrations, with no code required.', order: 6 },
       ],
     });
     console.log('✓ Seeded 6 FAQs');
@@ -155,7 +155,7 @@ async function main() {
           slug: 'ai-voice-agents-ready-for-prime-time',
           description: 'The technology has crossed the valley. Here is why 2026 is the year AI voice agents became mainstream.',
           content:
-            'For years, AI voice agents lived in the demo lab. Latency was painful, accuracy was patchy and the "uncanny valley" made them unusable in a client-facing role.\n\nThat has changed. Modern LLMs combined with low-latency speech-to-text and text-to-speech stacks now deliver conversations that feel genuinely human.\n\nIn this post we unpack the three shifts that made production voice agents possible — latency, accuracy and cost — and what that means for your support and sales teams.',
+            'For years, AI voice agents lived in the demo lab. Latency was painful, accuracy was patchy and the "uncanny valley" made them unusable in a client-facing role.\n\nThat has changed. Modern LLMs combined with low-latency speech-to-text and text-to-speech stacks now deliver conversations that feel genuinely human.\n\nIn this post we unpack the three shifts that made production voice agents possible: latency, accuracy, and cost, and what that means for your support and sales teams.',
           image: null,
           published: true,
         },
@@ -164,7 +164,7 @@ async function main() {
           slug: 'cut-support-costs-without-cutting-quality',
           description: 'A practical playbook for using voice AI to absorb volume while your agents focus on the calls that matter.',
           content:
-            'Every CX leader faces the same question: how do we do more with less?\n\nVoice AI is not about replacing your human team. It is about absorbing the repetitive 60% of inbound volume — password resets, order status, appointment booking — so humans can focus on complex, high-value conversations.\n\nWe walk through a simple framework for measuring deflection rate, and a five-step plan to roll out an automated layer without degrading your existing experience.',
+            'Every CX leader faces the same question: how do we do more with less?\n\nVoice AI is not about replacing your human team. It is about absorbing the repetitive 60% of inbound volume, including password resets, order status, and appointment booking, so humans can focus on complex, high-value conversations.\n\nWe walk through a simple framework for measuring deflection rate, and a five-step plan to roll out an automated layer without degrading your existing experience.',
           image: null,
           published: true,
         },

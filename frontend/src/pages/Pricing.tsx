@@ -11,7 +11,7 @@ export function Pricing() {
       <PageHeader
         eyebrow="Pricing"
         title="Pay for calls, not complexity"
-        subtitle="Every plan includes the full platform. Your volume determines the price — nothing is locked behind 'Enterprise'."
+        subtitle="Every plan includes the full platform. Your volume determines the price. Nothing is locked behind 'Enterprise'."
       />
       <PricingSection />
       <Section eyebrow="Included" title="On every plan" className="bg-mist/40">
