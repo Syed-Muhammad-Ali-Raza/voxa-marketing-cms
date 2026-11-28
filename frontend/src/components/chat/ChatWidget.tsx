@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Bot, CornerDownLeft, MessageSquare, Send, Sparkles, X } from 'lucide-react';
+import { Bot, CornerDownLeft, MessageSquare, Send, X } from 'lucide-react';
 import { useChatMutation } from '../../hooks/useContent';
 import { apiErrorMessage } from '../../lib/api';
 import { cn } from '../../lib/cn';
@@ -71,7 +71,7 @@ export function ChatWidget() {
           >
             <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3">
               <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 text-white">
-                <Sparkles size={17} />
+                <Bot size={17} />
               </span>
               <div className="flex-1">
                 <p className="text-sm font-semibold text-white">Voxa Assistant</p>

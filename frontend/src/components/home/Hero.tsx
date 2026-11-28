@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, Mic, Phone, Sparkles } from 'lucide-react';
+import { ArrowRight, AudioLines, Mic, Phone } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { Container } from '../ui/Container';
 
@@ -20,7 +20,7 @@ export function Hero() {
           transition={{ duration: 0.6 }}
           className="mx-auto mb-6 inline-flex items-center gap-2 rounded-full border border-violet-500/30 bg-violet-500/10 px-4 py-1.5 text-sm text-violet-300"
         >
-          <Sparkles size={14} />
+          <AudioLines size={14} />
           Now with GPT-5 voice models
         </motion.div>
 

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Voxa</title>
+    <script>
+      // GitHub Pages serves this file for client-side routes. Send the path
+      // back to index.html as a hash so the bootstrap script can restore it.
+      var base = '/voxa-marketing-cms';
+      var path = window.location.pathname.indexOf(base) === 0
+        ? window.location.pathname.slice(base.length)
+        : window.location.pathname;
+      window.location.replace(base + '/#' + path + window.location.search);
+    </script>
+  </head>
+  <body>
+    <p>Loading Voxa…</p>
+  </body>
+</html>
