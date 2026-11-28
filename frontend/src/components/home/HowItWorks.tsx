@@ -26,22 +26,24 @@ export function HowItWorks() {
       eyebrow="How it works"
       title="Live in three steps"
       subtitle="No engineers, no months of implementation. Most customers are handling real calls the same day they sign up."
-      className="bg-zinc-900/30"
+      className="bg-mist/40"
     >
-      <div className="grid gap-10 md:grid-cols-3">
+      <div className="grid gap-8 border-t border-line pt-10 md:grid-cols-3 md:gap-0">
         {steps.map((step, index) => (
-          <Reveal key={step.title} delay={index * 0.1} className="relative">
-            <div className="flex flex-col items-center text-center">
-              <div className="relative mb-6">
-                <span className="flex h-16 w-16 items-center justify-center rounded-2xl border border-violet-500/30 bg-violet-500/10 text-violet-400">
-                  <step.icon size={26} />
+          <Reveal
+            key={step.title}
+            delay={index * 0.1}
+            className="md:border-l md:border-line md:pl-8 md:first:border-l-0 md:first:pl-0"
+          >
+            <div className="flex flex-col">
+              <div className="mb-6 flex items-center justify-between">
+                <span className="flex h-12 w-12 items-center justify-center rounded-lg border border-line bg-paper text-navy">
+                  <step.icon size={22} />
                 </span>
-                <span className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-indigo-600 text-xs font-bold text-white">
-                  {index + 1}
-                </span>
+                <span className="font-mono text-xs text-muted">{String(index + 1).padStart(2, '0')}</span>
               </div>
-              <h3 className="mb-3 font-display text-xl font-semibold text-white">{step.title}</h3>
-              <p className="max-w-sm text-sm leading-relaxed text-zinc-400">{step.description}</p>
+              <h3 className="display text-lg">{step.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{step.description}</p>
             </div>
           </Reveal>
         ))}

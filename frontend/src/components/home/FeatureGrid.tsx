@@ -9,13 +9,16 @@ function FeatureCard({ feature, index }: { feature: Feature; index: number }) {
   return (
     <Reveal
       delay={index * 0.06}
-      className="group rounded-2xl border border-white/5 bg-white/[0.03] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-violet-500/40 hover:bg-white/[0.05]"
+      className="group flex h-full flex-col bg-paper p-7 transition-colors duration-300 hover:bg-mist/30"
     >
-      <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500/20 to-indigo-500/20 text-violet-400 transition-colors group-hover:from-violet-500 group-hover:to-indigo-500 group-hover:text-white">
-        <Icon name={feature.icon} size={22} />
-      </span>
-      <h3 className="mb-2 font-display text-lg font-semibold text-white">{feature.title}</h3>
-      <p className="text-sm leading-relaxed text-zinc-400">{feature.description}</p>
+      <div className="mb-6 flex items-start justify-between gap-4">
+        <span className="flex h-11 w-11 items-center justify-center rounded-lg border border-line bg-mist/40 text-navy transition-colors group-hover:border-line-strong">
+          <Icon name={feature.icon} size={20} />
+        </span>
+        <span className="font-mono text-xs text-muted">{String(index + 1).padStart(2, '0')}</span>
+      </div>
+      <h3 className="display text-lg">{feature.title}</h3>
+      <p className="mt-2 text-sm leading-relaxed text-muted">{feature.description}</p>
     </Reveal>
   );
 }
@@ -33,7 +36,7 @@ export function FeatureGrid() {
       {isLoading ? (
         <Spinner />
       ) : (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
           {(data ?? []).map((feature, index) => (
             <FeatureCard key={feature.id} feature={feature} index={index} />
           ))}

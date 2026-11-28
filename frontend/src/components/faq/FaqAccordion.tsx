@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { Minus, Plus } from 'lucide-react';
 import type { Faq } from '../../types';
 import { cn } from '../../lib/cn';
 
@@ -7,34 +7,25 @@ export function FaqAccordion({ items }: { items: Faq[] }) {
   const [open, setOpen] = useState<number | null>(items[0]?.id ?? null);
 
   return (
-    <div className="mx-auto max-w-3xl space-y-3">
+    <div className="mx-auto max-w-3xl border-t border-line">
       {items.map((item) => {
         const isOpen = open === item.id;
         return (
-          <div
-            key={item.id}
-            className={cn(
-              'overflow-hidden rounded-xl border transition-colors',
-              isOpen ? 'border-violet-500/40 bg-violet-500/[0.06]' : 'border-white/10 bg-white/[0.03]',
-            )}
-          >
+          <div key={item.id} className="border-b border-line">
             <button
               type="button"
               onClick={() => setOpen(isOpen ? null : item.id)}
-              className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
+              className="flex w-full items-center justify-between gap-6 py-5 text-left"
               aria-expanded={isOpen}
             >
-              <span className="font-medium text-white">{item.question}</span>
-              <ChevronDown
-                size={18}
-                className={cn('shrink-0 text-zinc-500 transition-transform duration-200', isOpen && 'rotate-180')}
-              />
+              <span className={cn('text-base font-medium transition-colors', isOpen ? 'text-navy' : 'text-deep')}>
+                {item.question}
+              </span>
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-line text-navy">
+                {isOpen ? <Minus size={15} /> : <Plus size={15} />}
+              </span>
             </button>
-            {isOpen && (
-              <div className="px-6 pb-5">
-                <p className="text-sm leading-relaxed text-zinc-400">{item.answer}</p>
-              </div>
-            )}
+            {isOpen && <p className="max-w-2xl pb-6 text-sm leading-relaxed text-muted">{item.answer}</p>}
           </div>
         );
       })}

@@ -46,11 +46,11 @@ export function About() {
       <Section eyebrow="Why we exist" title="Missed calls are lost revenue, everywhere">
         <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
           <Reveal>
-            <p className="text-lg leading-relaxed text-zinc-400">
+            <p className="text-lg leading-relaxed text-muted">
               Every business that relies on the phone loses customers daily — to voicemail, to hold music, to
               confusing IVR trees. Meanwhile the technology to talk to machines naturally has arrived.
             </p>
-            <p className="mt-4 text-lg leading-relaxed text-zinc-400">
+            <p className="mt-4 text-lg leading-relaxed text-muted">
               We built Voxa so any business — two people or two thousand — can deploy an agent that answers like
               the best person on their team, every single time.
             </p>
@@ -58,9 +58,11 @@ export function About() {
           <Reveal delay={0.1}>
             <div className="grid grid-cols-2 gap-4">
               {stats.map((s) => (
-                <div key={s.label} className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-center">
-                  <p className="font-display text-3xl font-bold text-white">{s.value}</p>
-                  <p className="mt-1 text-xs text-zinc-500">{s.label}</p>
+                <div key={s.label} className="card p-6 text-center">
+                  <p className="border-b border-line pb-3 font-mono text-3xl font-semibold tracking-[-0.04em] text-navy">
+                    {s.value}
+                  </p>
+                  <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">{s.label}</p>
                 </div>
               ))}
             </div>
@@ -68,16 +70,16 @@ export function About() {
         </div>
       </Section>
 
-      <Section eyebrow="Values" title="What we stand for" className="bg-zinc-900/30">
+      <Section eyebrow="Values" title="What we stand for" className="bg-mist/40">
         <div className="grid gap-6 sm:grid-cols-2">
           {values.map((v, index) => (
             <Reveal key={v.title} delay={index * 0.07}>
-              <div className="h-full rounded-2xl border border-white/5 bg-white/[0.03] p-7">
-                <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-violet-500/15 text-violet-400">
+              <div className="card h-full p-7">
+                <span className="mb-5 flex h-11 w-11 items-center justify-center rounded-lg border border-line bg-mist/40 text-navy">
                   <v.icon size={20} />
                 </span>
-                <h3 className="mb-2 font-display text-lg font-semibold text-white">{v.title}</h3>
-                <p className="text-sm leading-relaxed text-zinc-400">{v.description}</p>
+                <h3 className="display mb-2 text-lg">{v.title}</h3>
+                <p className="text-sm leading-relaxed text-muted">{v.description}</p>
               </div>
             </Reveal>
           ))}

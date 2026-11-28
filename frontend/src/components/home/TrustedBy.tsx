@@ -4,16 +4,16 @@ const companies = ['Northwind', 'Loopback', 'BrightPath', 'Helios', 'Quanta', 'F
 
 export function TrustedBy() {
   return (
-    <section className="border-y border-white/5 bg-zinc-900/40 py-10">
-      <Container>
-        <p className="mb-6 text-center text-xs font-semibold uppercase tracking-widest text-zinc-500">
+    <section className="border-y border-line bg-paper">
+      <Container className="flex flex-col gap-6 py-8 lg:flex-row lg:items-center lg:gap-10">
+        <p className="eyebrow shrink-0 lg:max-w-[220px]">
           Trusted by 3,000+ businesses in 40 countries
         </p>
-        <div className="flex flex-wrap items-center justify-center gap-x-12 gap-y-6">
+        <div className="grid flex-1 grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-3 lg:grid-cols-6">
           {companies.map((name) => (
             <span
               key={name}
-              className="font-display text-lg font-bold tracking-wide text-zinc-600 transition-colors hover:text-zinc-400"
+              className="flex items-center justify-center bg-paper px-3 py-4 text-center font-display text-sm font-semibold tracking-wide text-navy transition-colors hover:bg-mist/40 hover:text-deep"
             >
               {name}
             </span>

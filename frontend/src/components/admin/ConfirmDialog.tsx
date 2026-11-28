@@ -23,22 +23,22 @@ export function ConfirmDialog({
   return (
     <Modal title={title} open={open} onClose={onCancel}>
       <div className="flex items-start gap-4">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-50 text-red-500">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-danger/10 text-danger">
           <AlertTriangle size={20} />
         </span>
-        <p className="pt-1.5 text-sm leading-relaxed text-zinc-600">{message}</p>
+        <p className="pt-1.5 text-sm leading-relaxed text-muted">{message}</p>
       </div>
       <div className="mt-6 flex justify-end gap-3">
         <button
           onClick={onCancel}
-          className="rounded-lg border border-zinc-200 px-4 py-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50"
+          className="rounded-lg border border-line-strong px-4 py-2 text-sm font-medium text-deep transition-colors hover:bg-mist/40"
         >
           Cancel
         </button>
         <button
           onClick={onConfirm}
           disabled={busy}
-          className="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-red-700 disabled:opacity-50"
+          className="rounded-lg bg-danger px-4 py-2 text-sm font-semibold text-paper transition-colors hover:bg-deep disabled:opacity-50"
         >
           {busy ? 'Deleting…' : confirmLabel}
         </button>

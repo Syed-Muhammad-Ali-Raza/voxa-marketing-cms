@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Bot, CornerDownLeft, MessageSquare, Send, X } from 'lucide-react';
 import { useChatMutation } from '../../hooks/useContent';
 import { apiErrorMessage } from '../../lib/api';
@@ -22,7 +22,7 @@ function SourceLinks({ sources }: { sources?: ChatResponse['sources'] }) {
       {sources.slice(0, 3).map((source) => (
         <span
           key={`${source.url}-${source.title}`}
-          className="rounded-full border border-violet-500/20 bg-violet-500/10 px-2 py-0.5 text-[11px] text-violet-300"
+          className="rounded-md border border-line bg-paper px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide text-muted"
         >
           {source.title}
         </span>
@@ -37,6 +37,7 @@ export function ChatWidget() {
   const [input, setInput] = useState('');
   const scrollRef = useRef<HTMLDivElement>(null);
   const chat = useChatMutation();
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' });
@@ -53,33 +54,44 @@ export function ChatWidget() {
       onError: (error) =>
         setMessages((prev) => [
           ...prev,
-          { role: 'assistant', content: apiErrorMessage(error, "I couldn't answer that right now. Try again shortly."), error: true },
+          {
+            role: 'assistant',
+            content: apiErrorMessage(error, "I couldn't answer that right now. Try again shortly."),
+            error: true,
+          },
         ]),
     });
   };
+
+  const panelMotion = reduceMotion
+    ? {}
+    : {
+        initial: { opacity: 0, y: 16, scale: 0.98 },
+        animate: { opacity: 1, y: 0, scale: 1 },
+        exit: { opacity: 0, y: 16, scale: 0.98 },
+        transition: { duration: 0.18 },
+      };
 
   return (
     <>
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0, y: 24, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 24, scale: 0.96 }}
-            transition={{ duration: 0.2 }}
-            className="fixed bottom-24 right-4 z-50 flex h-[480px] w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/95 shadow-2xl shadow-violet-950/40 backdrop-blur sm:right-6"
+            {...panelMotion}
+            className="fixed bottom-24 right-4 z-50 flex h-[480px] w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-xl border border-line-strong bg-paper sm:right-6"
           >
-            <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 text-white">
+            <div className="flex items-center gap-3 border-b border-line px-4 py-3">
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-navy text-paper">
                 <Bot size={17} />
               </span>
               <div className="flex-1">
-                <p className="text-sm font-semibold text-white">Voxa Assistant</p>
-                <p className="text-xs text-zinc-400">Answers from our docs & FAQs</p>
+                <p className="text-sm font-semibold text-deep">Voxa Assistant</p>
+                <p className="font-mono text-[10px] uppercase tracking-wide text-muted">Docs &amp; FAQs</p>
               </div>
               <button
+                type="button"
                 onClick={() => setOpen(false)}
-                className="rounded-lg p-1.5 text-zinc-400 transition-colors hover:bg-white/10 hover:text-white"
+                className="rounded-lg p-1.5 text-muted transition-colors hover:bg-mist/50 hover:text-deep"
                 aria-label="Close chat"
               >
                 <X size={18} />
@@ -89,18 +101,19 @@ export function ChatWidget() {
             <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
               {messages.length === 0 && (
                 <div className="space-y-4">
-                  <div className="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-zinc-300">
+                  <div className="card-muted px-4 py-3 text-sm leading-relaxed text-deep">
                     Hi! Ask me anything about Voxa — pricing, features, how it handles calls.
                   </div>
                   <div className="flex flex-col gap-2">
-                    {suggestions.map((s) => (
+                    {suggestions.map((suggestion) => (
                       <button
-                        key={s}
-                        onClick={() => ask(s)}
-                        className="flex items-center gap-2 rounded-lg border border-white/10 bg-zinc-900 px-3 py-2 text-left text-xs text-zinc-300 transition-colors hover:border-violet-500/40 hover:bg-violet-500/10 hover:text-white"
+                        key={suggestion}
+                        type="button"
+                        onClick={() => ask(suggestion)}
+                        className="flex items-center gap-2 rounded-lg border border-line bg-paper px-3 py-2 text-left text-xs text-muted transition-colors hover:border-navy hover:text-deep"
                       >
-                        <Bot size={13} className="shrink-0 text-violet-400" />
-                        {s}
+                        <Bot size={13} className="shrink-0 text-navy" />
+                        {suggestion}
                       </button>
                     ))}
                   </div>
@@ -111,12 +124,12 @@ export function ChatWidget() {
                 <div
                   key={index}
                   className={cn(
-                    'max-w-[85%] rounded-xl px-3.5 py-2.5 text-sm leading-relaxed',
+                    'max-w-[85%] rounded-lg px-3.5 py-2.5 text-sm leading-relaxed',
                     message.role === 'user'
-                      ? 'ml-auto bg-gradient-to-r from-violet-600 to-indigo-600 text-white'
+                      ? 'ml-auto bg-navy text-paper'
                       : message.error
-                        ? 'border border-red-500/30 bg-red-500/10 text-red-200'
-                        : 'border border-white/10 bg-white/5 text-zinc-200',
+                        ? 'border border-danger/30 bg-danger/5 text-danger'
+                        : 'card-muted text-deep',
                   )}
                 >
                   <span className="whitespace-pre-wrap">{message.content}</span>
@@ -125,45 +138,45 @@ export function ChatWidget() {
               ))}
 
               {chat.isPending && (
-                <div className="flex items-center gap-2 text-sm text-zinc-400">
-                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-violet-500/20 text-violet-300">
+                <div className="flex items-center gap-2 text-sm text-muted">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-mist text-navy">
                     <Bot size={12} />
                   </span>
                   Typing
                   <span className="flex gap-0.5">
-                    <span className="h-1 w-1 animate-bounce rounded-full bg-zinc-500" />
-                    <span className="h-1 w-1 animate-bounce rounded-full bg-zinc-500 [animation-delay:0.1s]" />
-                    <span className="h-1 w-1 animate-bounce rounded-full bg-zinc-500 [animation-delay:0.2s]" />
+                    <span className="h-1 w-1 animate-bounce rounded-full bg-navy" />
+                    <span className="h-1 w-1 animate-bounce rounded-full bg-navy [animation-delay:0.1s]" />
+                    <span className="h-1 w-1 animate-bounce rounded-full bg-navy [animation-delay:0.2s]" />
                   </span>
                 </div>
               )}
             </div>
 
             <form
-              onSubmit={(e) => {
-                e.preventDefault();
+              onSubmit={(event) => {
+                event.preventDefault();
                 ask(input);
               }}
-              className="border-t border-white/10 p-3"
+              className="border-t border-line p-3"
             >
-              <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-zinc-800/80 px-3 py-2">
+              <div className="flex items-center gap-2 rounded-lg border border-line-strong bg-mist/30 px-3 py-2">
                 <input
                   value={input}
-                  onChange={(e) => setInput(e.target.value)}
+                  onChange={(event) => setInput(event.target.value)}
                   placeholder="Ask a question…"
-                  className="flex-1 bg-transparent text-sm text-white placeholder-zinc-500 focus:outline-none"
+                  className="flex-1 bg-transparent text-sm text-deep placeholder:text-muted focus:outline-none"
                 />
                 <button
                   type="submit"
                   disabled={!input.trim() || chat.isPending}
-                  className="rounded-lg bg-gradient-to-r from-violet-600 to-indigo-600 p-2 text-white transition-all hover:from-violet-500 hover:to-indigo-500 disabled:opacity-40"
+                  className="rounded-md bg-navy p-2 text-paper transition-colors hover:bg-deep disabled:opacity-40"
                   aria-label="Send message"
                 >
                   <Send size={15} />
                 </button>
               </div>
-              <p className="mt-2 flex items-center justify-center gap-1 text-[11px] text-zinc-500">
-                <CornerDownLeft size={11} /> Press Enter to send
+              <p className="mt-2 flex items-center justify-center gap-1 font-mono text-[10px] uppercase tracking-wide text-muted">
+                <CornerDownLeft size={11} /> Enter to send
               </p>
             </form>
           </motion.div>
@@ -171,12 +184,13 @@ export function ChatWidget() {
       </AnimatePresence>
 
       <motion.button
-        initial={{ opacity: 0, scale: 0.8 }}
+        initial={reduceMotion ? false : { opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
-        transition={{ delay: 0.4 }}
+        transition={reduceMotion ? undefined : { delay: 0.4 }}
+        type="button"
         onClick={() => setOpen((value) => !value)}
-        className="fixed bottom-5 right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-violet-600 to-indigo-600 text-white shadow-xl shadow-violet-950/50 transition-transform hover:scale-105 sm:right-6"
-        aria-label="Open chat assistant"
+        className="fixed bottom-5 right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-navy text-paper transition-colors hover:bg-deep sm:right-6"
+        aria-label={open ? 'Close chat assistant' : 'Open chat assistant'}
       >
         {open ? <X size={22} /> : <MessageSquare size={22} />}
       </motion.button>

@@ -13,18 +13,18 @@ export function Modal({ title, open, onClose, children, wide }: ModalProps) {
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-zinc-950/60 p-4 backdrop-blur-sm" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-deep/50 p-4" onClick={onClose}>
       <div
-        className={`my-8 w-full ${wide ? 'max-w-2xl' : 'max-w-lg'} rounded-2xl border border-zinc-200 bg-white shadow-2xl`}
+        className={`my-8 w-full ${wide ? 'max-w-2xl' : 'max-w-lg'} rounded-xl border border-line bg-paper`}
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
       >
-        <div className="flex items-center justify-between border-b border-zinc-100 px-6 py-4">
-          <h2 className="font-display text-lg font-bold text-zinc-900">{title}</h2>
+        <div className="flex items-center justify-between border-b border-line px-6 py-4">
+          <h2 className="font-display text-lg font-semibold text-deep">{title}</h2>
           <button
             onClick={onClose}
-            className="flex h-8 w-8 items-center justify-center rounded-lg text-zinc-400 transition-colors hover:bg-zinc-100 hover:text-zinc-700"
+            className="flex h-8 w-8 items-center justify-center rounded-lg text-muted transition-colors hover:bg-mist/60 hover:text-deep"
             aria-label="Close"
           >
             <X size={18} />

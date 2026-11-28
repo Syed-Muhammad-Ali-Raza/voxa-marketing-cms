@@ -16,41 +16,43 @@ export function ProductDemo() {
       title="Watch it handle real conversations"
       subtitle="Every metric you care about — calls, sentiment, resolution rate and cost per interaction — is one click away."
     >
-      <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-center lg:gap-14">
         <Reveal>
-          <div className="relative rounded-2xl border border-white/10 bg-zinc-900/70 p-6 shadow-2xl shadow-violet-950/30">
-            <div className="mb-4 flex items-center justify-between border-b border-white/5 pb-4">
-              <p className="text-sm font-semibold text-white">Live dashboard</p>
-              <span className="rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-400">
+          <div className="card overflow-hidden">
+            <div className="flex items-center justify-between border-b border-line px-6 py-4">
+              <p className="text-sm font-semibold text-deep">Live dashboard</p>
+              <span className="rounded-lg border border-line bg-mist/40 px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-navy">
                 ● Live
               </span>
             </div>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 gap-px bg-line">
               {[
                 { label: 'Active calls', value: '342' },
                 { label: 'Resolved', value: '91%' },
                 { label: 'Avg sentiment', value: '8.4 / 10' },
                 { label: 'Time saved', value: '41 hrs' },
               ].map((s) => (
-                <div key={s.label} className="rounded-xl border border-white/5 bg-white/[0.03] p-4">
-                  <p className="text-2xl font-bold text-white">{s.value}</p>
-                  <p className="mt-1 text-xs text-zinc-500">{s.label}</p>
+                <div key={s.label} className="bg-paper p-5">
+                  <p className="display text-2xl">{s.value}</p>
+                  <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+                    {s.label}
+                  </p>
                 </div>
               ))}
             </div>
           </div>
         </Reveal>
 
-        <div className="grid gap-4">
+        <div className="divide-y divide-line border-y border-line">
           {stats.map((stat, index) => (
             <Reveal key={stat.label} delay={index * 0.07}>
-              <div className="flex items-center gap-4 rounded-xl border border-white/5 bg-white/[0.03] p-5">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-cyan-500/10 text-cyan-400">
-                  <stat.icon size={20} />
+              <div className="flex items-center gap-4 py-4">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-line bg-mist/40 text-navy">
+                  <stat.icon size={19} />
                 </span>
                 <div>
-                  <p className="text-xl font-bold text-white">{stat.value}</p>
-                  <p className="text-xs text-zinc-500">{stat.label}</p>
+                  <p className="display text-lg">{stat.value}</p>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">{stat.label}</p>
                 </div>
               </div>
             </Reveal>

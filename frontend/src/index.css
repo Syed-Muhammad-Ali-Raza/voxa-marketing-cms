@@ -1,257 +1,96 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-display: "Sora", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  --color-paper: #feffff;
+  --color-mist: #d6e0e9;
+  --color-navy: #1a4a71;
+  --color-deep: #0b2955;
+  --color-muted: #4e6e8a;
+  --color-line: rgba(11, 41, 85, 0.14);
+  --color-line-strong: rgba(11, 41, 85, 0.26);
+  --color-danger: #b42318;
+  --color-success: #12694b;
 }
 
-::selection {
-  background-color: var(--color-violet-500);
-  color: white;
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper font-sans text-deep antialiased;
+  }
+
+  ::selection {
+    background-color: var(--color-navy);
+    color: var(--color-paper);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-navy) transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-navy);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }
 
-body {
-  @apply bg-zinc-950 text-zinc-100 antialiased;
+@layer components {
+  .eyebrow {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-navy;
+  }
+
+  .display {
+    @apply font-display font-semibold tracking-[-0.03em] text-deep;
+  }
+
+  .card {
+    @apply rounded-xl border border-line bg-paper;
+  }
+
+  .card-muted {
+    @apply rounded-xl border border-line bg-mist/40;
+  }
+
+  .field-input {
+    @apply w-full rounded-lg border border-line-strong bg-paper px-3.5 py-2.5 text-sm text-deep placeholder:text-muted/70 transition-colors focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/15;
+  }
+
+  .link-arrow {
+    @apply inline-flex items-center gap-1.5 text-sm font-semibold text-navy transition-colors hover:text-deep;
+  }
+
+  .rule {
+    @apply border-line;
+  }
 }
 
-/* Thin, subtle scrollbar for the dark theme */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: rgb(63 63 70) transparent;
-}
-
-/* ---------------------------------------------------------------------------
-   Blue / white skin. Palette sampled from the supplied reference image.
-   Scoped to existing layout roots so no component or markup changes are needed.
-   --------------------------------------------------------------------------- */
-/* Lucide line weight, normalized across the whole app. */
+/* Lucide icons use a consistent, quiet line weight. */
 svg.lucide {
   stroke-width: 1.5;
-}
-
-:root {
-  --skin-paper: #feffff;
-  --skin-mist: #d6e0e9;
-  --skin-navy: #1a4a71;
-  --skin-deep: #0b2955;
-  --skin-muted: #4e6e8a;
-  --skin-line: rgba(11, 41, 85, 0.16);
-}
-
-body {
-  background-color: var(--skin-paper) !important;
-  color: var(--skin-deep) !important;
-}
-
-::selection {
-  background-color: var(--skin-navy) !important;
-  color: var(--skin-paper) !important;
-}
-
-* {
-  scrollbar-color: var(--skin-navy) transparent;
-}
-
-[style*="radial-gradient"] {
-  background-image: none !important;
-}
-
-[class~="backdrop-blur"],
-[class~="backdrop-blur-sm"],
-[class~="backdrop-blur-xl"] {
-  backdrop-filter: none !important;
-}
-
-[class~="ring-violet-500"],
-[class~="focus:ring-violet-500"] {
-  --tw-ring-color: var(--skin-navy) !important;
-}
-
-[class~="ring-offset-zinc-950"] {
-  --tw-ring-offset-color: var(--skin-paper) !important;
-}
-
-/* Every violet/indigo/cyan gradient becomes a flat navy surface. */
-[class~="bg-gradient-to-r"],
-[class~="bg-gradient-to-br"],
-[class~="bg-gradient-to-b"],
-[class~="bg-gradient-to-t"] {
-  background-image: none !important;
-  background-color: var(--skin-navy) !important;
-}
-
-[class~="bg-clip-text"] {
-  background-color: transparent !important;
-  color: var(--skin-navy) !important;
-  -webkit-text-fill-color: var(--skin-navy) !important;
-}
-
-/* Marketing + login shell. */
-.min-h-screen.bg-zinc-950 {
-  background-color: var(--skin-paper) !important;
-  color: var(--skin-deep) !important;
-}
-
-.min-h-screen.bg-zinc-950 [class~="bg-zinc-950"] {
-  background-color: var(--skin-paper) !important;
-}
-
-.min-h-screen.bg-zinc-950 [class~="bg-zinc-950/60"],
-.min-h-screen.bg-zinc-950 [class~="bg-zinc-950/80"],
-.min-h-screen.bg-zinc-950 [class~="bg-zinc-950/95"] {
-  background-color: rgba(254, 255, 255, 0.94) !important;
-}
-
-.min-h-screen.bg-zinc-950 [class~="bg-zinc-900"],
-.min-h-screen.bg-zinc-950 [class~="bg-zinc-900/30"],
-.min-h-screen.bg-zinc-950 [class~="bg-zinc-900/40"],
-.min-h-screen.bg-zinc-950 [class~="bg-zinc-900/70"],
-.min-h-screen.bg-zinc-950 [class~="bg-zinc-900/80"],
-.min-h-screen.bg-zinc-950 [class~="bg-zinc-900/95"],
-.min-h-screen.bg-zinc-950 [class~="bg-zinc-800"],
-.min-h-screen.bg-zinc-950 [class~="bg-zinc-800/80"] {
-  background-color: var(--skin-mist) !important;
-}
-
-.min-h-screen.bg-zinc-950 [class~="bg-white/[0.03]"],
-.min-h-screen.bg-zinc-950 [class~="bg-white/[0.04]"],
-.min-h-screen.bg-zinc-950 [class~="bg-white/[0.05]"],
-.min-h-screen.bg-zinc-950 [class~="bg-white/5"],
-.min-h-screen.bg-zinc-950 [class~="bg-white/10"] {
-  background-color: rgba(214, 224, 233, 0.55) !important;
-}
-
-.min-h-screen.bg-zinc-950 [class~="bg-white/70"],
-.min-h-screen.bg-zinc-950 [class~="bg-white/80"],
-.min-h-screen.bg-zinc-950 [class~="bg-white"] {
-  background-color: var(--skin-paper) !important;
-}
-
-.min-h-screen.bg-zinc-950 [class~="border-white/5"],
-.min-h-screen.bg-zinc-950 [class~="border-white/10"],
-.min-h-screen.bg-zinc-950 [class~="border-white/15"] {
-  border-color: var(--skin-line) !important;
-}
-
-.min-h-screen.bg-zinc-950 [class~="text-white"] {
-  color: var(--skin-deep) !important;
-}
-
-.min-h-screen.bg-zinc-950 [class~="text-zinc-100"],
-.min-h-screen.bg-zinc-950 [class~="text-zinc-200"],
-.min-h-screen.bg-zinc-950 [class~="text-zinc-300"] {
-  color: var(--skin-deep) !important;
-}
-
-.min-h-screen.bg-zinc-950 [class~="text-zinc-400"],
-.min-h-screen.bg-zinc-950 [class~="text-zinc-500"],
-.min-h-screen.bg-zinc-950 [class~="placeholder-zinc-500"] {
-  color: var(--skin-muted) !important;
-}
-
-.min-h-screen.bg-zinc-950 [class~="text-violet-300"],
-.min-h-screen.bg-zinc-950 [class~="text-violet-400"],
-.min-h-screen.bg-zinc-950 [class~="text-violet-500"],
-.min-h-screen.bg-zinc-950 [class~="text-violet-600"],
-.min-h-screen.bg-zinc-950 [class~="text-cyan-300"],
-.min-h-screen.bg-zinc-950 [class~="text-cyan-400"],
-.min-h-screen.bg-zinc-950 [class~="text-fuchsia-400"],
-.min-h-screen.bg-zinc-950 [class~="text-emerald-400"],
-.min-h-screen.bg-zinc-950 [class~="text-amber-400"] {
-  color: var(--skin-navy) !important;
-}
-
-.min-h-screen.bg-zinc-950 [class~="bg-violet-500"],
-.min-h-screen.bg-zinc-950 [class~="bg-violet-600"],
-.min-h-screen.bg-zinc-950 [class~="bg-violet-700"],
-.min-h-screen.bg-zinc-950 [class~="bg-cyan-400"],
-.min-h-screen.bg-zinc-950 [class~="bg-emerald-50"],
-.min-h-screen.bg-zinc-950 [class~="bg-violet-50"],
-.min-h-screen.bg-zinc-950 [class~="bg-violet-50/40"] {
-  background-color: var(--skin-navy) !important;
-}
-
-.min-h-screen.bg-zinc-950 [class~="bg-cyan-500/10"],
-.min-h-screen.bg-zinc-950 [class~="bg-cyan-500/15"],
-.min-h-screen.bg-zinc-950 [class~="bg-emerald-500/10"],
-.min-h-screen.bg-zinc-950 [class~="bg-emerald-500/15"],
-.min-h-screen.bg-zinc-950 [class~="bg-violet-500/[0.06]"],
-.min-h-screen.bg-zinc-950 [class~="bg-violet-500/10"],
-.min-h-screen.bg-zinc-950 [class~="bg-violet-500/15"],
-.min-h-screen.bg-zinc-950 [class~="bg-violet-500/20"],
-.min-h-screen.bg-zinc-950 [class~="bg-violet-600/20"] {
-  background-color: rgba(26, 74, 113, 0.1) !important;
-}
-
-.min-h-screen.bg-zinc-950 [class~="border-violet-500"],
-.min-h-screen.bg-zinc-950 [class~="border-violet-500/20"],
-.min-h-screen.bg-zinc-950 [class~="border-violet-500/30"],
-.min-h-screen.bg-zinc-950 [class~="border-violet-500/40"],
-.min-h-screen.bg-zinc-950 [class~="border-violet-500/60"],
-.min-h-screen.bg-zinc-950 [class~="border-violet-400"] {
-  border-color: var(--skin-navy) !important;
-}
-
-.min-h-screen.bg-zinc-950 [class*="shadow-"] {
-  box-shadow: none !important;
-}
-
-/* Solid CTA buttons and badges keep paper-colored text on navy. */
-.min-h-screen.bg-zinc-950 [class~="from-violet-600"][class~="text-white"],
-.min-h-screen.bg-zinc-950 [class~="from-violet-500"][class~="text-white"],
-.min-h-screen.bg-zinc-950 [class~="from-violet-600/25"] [class~="text-white"] {
-  color: var(--skin-paper) !important;
-}
-
-/* The CTA banner is the one intentionally dark panel. */
-[class~="from-violet-600/25"] {
-  background-image: none !important;
-  background-color: var(--skin-deep) !important;
-  box-shadow: none !important;
-}
-
-.min-h-screen.bg-zinc-950 [class~="from-violet-600/25"] [class~="text-zinc-300"] {
-  color: var(--skin-mist) !important;
-}
-
-[class~="from-violet-600/25"] [class~="border-white/15"] {
-  border-color: rgba(254, 255, 255, 0.35) !important;
-}
-
-[class~="from-violet-600/25"] [class~="bg-white/5"] {
-  background-color: rgba(254, 255, 255, 0.08) !important;
-}
-
-/* Admin shell: pale content, navy sidebar. */
-.min-h-screen.bg-zinc-100 {
-  background-color: var(--skin-mist) !important;
-}
-
-.min-h-screen.bg-zinc-100 [class~="bg-zinc-900"] {
-  background-color: var(--skin-navy) !important;
-}
-
-.min-h-screen.bg-zinc-100 [class~="text-white"],
-.min-h-screen.bg-zinc-100 [class~="text-violet-300"] {
-  color: var(--skin-paper) !important;
-}
-
-.min-h-screen.bg-zinc-100 [class~="text-zinc-400"] {
-  color: var(--skin-mist) !important;
-}
-
-.min-h-screen.bg-zinc-100 [class~="bg-violet-600/20"] {
-  background-color: rgba(214, 224, 233, 0.16) !important;
-}
-
-.min-h-screen.bg-zinc-100 [class~="border-white/10"] {
-  border-color: rgba(254, 255, 255, 0.2) !important;
-}
-
-.min-h-screen.bg-zinc-100 [class~="hover:bg-white/5"]:hover {
-  background-color: rgba(254, 255, 255, 0.08) !important;
-}
-
-.min-h-screen.bg-zinc-100 [class~="hover:text-white"]:hover {
-  color: var(--skin-paper) !important;
 }

@@ -6,11 +6,11 @@ import { formatDate } from '../../lib/format';
 import { apiErrorMessage } from '../../lib/api';
 
 const cards = [
-  { key: 'blogs', label: 'Blog posts', icon: FileText, to: '/admin/blogs', color: 'from-violet-500 to-indigo-600' },
-  { key: 'features', label: 'Features', icon: Puzzle, to: '/admin/features', color: 'from-fuchsia-500 to-pink-600' },
-  { key: 'pricing', label: 'Pricing plans', icon: Receipt, to: '/admin/pricing', color: 'from-emerald-500 to-teal-600' },
-  { key: 'testimonials', label: 'Testimonials', icon: Quote, to: '/admin/testimonials', color: 'from-amber-500 to-orange-600' },
-  { key: 'faqs', label: 'FAQs', icon: HelpCircle, to: '/admin/faqs', color: 'from-cyan-500 to-blue-600' },
+  { key: 'blogs', label: 'Blog posts', icon: FileText, to: '/admin/blogs', color: 'bg-navy' },
+  { key: 'features', label: 'Features', icon: Puzzle, to: '/admin/features', color: 'bg-navy' },
+  { key: 'pricing', label: 'Pricing plans', icon: Receipt, to: '/admin/pricing', color: 'bg-navy' },
+  { key: 'testimonials', label: 'Testimonials', icon: Quote, to: '/admin/testimonials', color: 'bg-navy' },
+  { key: 'faqs', label: 'FAQs', icon: HelpCircle, to: '/admin/faqs', color: 'bg-navy' },
 ] as const;
 
 const niceContext = (tokens: number) => {
@@ -31,48 +31,48 @@ export function AdminDashboard() {
 
   return (
     <div>
-      <h1 className="font-display text-2xl font-bold text-zinc-900">Dashboard</h1>
-      <p className="mt-1 text-sm text-zinc-500">Overview of everything happening on your site.</p>
+      <h1 className="font-display text-2xl font-semibold tracking-tight text-deep">Dashboard</h1>
+      <p className="mt-1 text-sm text-muted">Overview of everything happening on your site.</p>
 
       {isLoading ? (
         <Spinner />
       ) : (
         <>
           <div className="mt-8">
-            <div className="flex items-center gap-4 rounded-xl border border-zinc-200 bg-white p-6">
-              <span className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 text-red-500">
+            <div className="card flex items-center gap-4 p-6">
+              <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-navy text-paper">
                 <Inbox size={20} />
               </span>
               <div className="flex-1">
-                <p className="text-sm font-semibold text-zinc-900">{stats?.unread ?? 0} unread messages</p>
-                <p className="text-sm text-zinc-500">
+                <p className="text-sm font-semibold text-deep">{stats?.unread ?? 0} unread messages</p>
+                <p className="text-sm text-muted">
                   from {stats?.messages ?? 0} total contact form submissions
                 </p>
               </div>
               <Link
                 to="/admin/messages"
-                className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-zinc-800"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-navy px-4 py-2 text-sm font-semibold text-paper transition-colors hover:bg-deep"
               >
                 Open inbox <ArrowUpRight size={15} />
               </Link>
             </div>
           </div>
 
-          <div className="mt-6 rounded-xl border border-violet-100 bg-gradient-to-r from-violet-50 to-fuchsia-50 p-5">
+          <div className="card-muted mt-6 p-5">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
               <div className="flex items-start gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 text-white">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-navy text-paper">
                   <Bot size={19} />
                 </span>
                 <div>
-                  <p className="text-sm font-semibold text-zinc-900">AI website assistant</p>
-                  <p className="text-sm text-zinc-500">
+                  <p className="text-sm font-semibold text-deep">AI website assistant</p>
+                  <p className="text-sm text-muted">
                     Choose the free LLM model for chat answers and keep the knowledge base in sync.
                   </p>
                   {!llm?.enabled && llm ? (
-                    <p className="text-xs text-amber-600">
+                    <p className="font-mono text-[11px] leading-relaxed text-navy">
                       No LLM API key configured — answers are offline excerpts. Add{' '}
-                      <code className="rounded bg-white/70 px-1 py-0.5 text-[11px]">LLM_API_KEY</code> in
+                      <code className="rounded border border-line bg-paper px-1 py-0.5 text-[11px]">LLM_API_KEY</code> in
                       backend/.env to enable generated answers.
                     </p>
                   ) : null}
@@ -80,13 +80,13 @@ export function AdminDashboard() {
               </div>
 
               <div className="flex flex-1 flex-wrap items-center gap-3 lg:justify-end">
-                <label className="flex items-center gap-2 text-sm text-zinc-600">
+                <label className="flex items-center gap-2 text-sm text-muted">
                   Model
                   <select
                     value={currentModel}
                     disabled={saveModel.isPending || llmLoading}
                     onChange={(e) => saveModel.mutate(e.target.value)}
-                    className="max-w-64 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 outline-none transition-colors focus:border-violet-400 disabled:opacity-60"
+                    className="max-w-64 rounded-lg border border-line-strong bg-paper px-3 py-2 font-mono text-xs text-deep outline-none transition-colors focus:border-navy focus:ring-2 focus:ring-navy/15 disabled:opacity-60"
                   >
                     {llmLoading && <option value="">Loading models…</option>}
                     {!llmLoading && currentNotListed && (
@@ -101,12 +101,12 @@ export function AdminDashboard() {
                 </label>
 
                 {saveModel.isSuccess && (
-                  <span className="inline-flex items-center gap-1 text-sm font-medium text-emerald-600">
+                  <span className="inline-flex items-center gap-1 text-sm font-medium text-success">
                     <Check size={14} /> Saved
                   </span>
                 )}
                 {saveModel.isError && (
-                  <span className="text-sm font-medium text-red-600">
+                  <span className="text-sm font-medium text-danger">
                     {apiErrorMessage(saveModel.error)}
                   </span>
                 )}
@@ -114,68 +114,68 @@ export function AdminDashboard() {
                 <button
                   onClick={() => reindex.mutate()}
                   disabled={reindex.isPending}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-violet-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-violet-500 disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-navy px-4 py-2 text-sm font-semibold text-paper transition-colors hover:bg-deep disabled:opacity-50"
                 >
                   {reindex.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Reindex'}
                 </button>
               </div>
             </div>
             {reindex.isSuccess && (
-              <p className="mt-3 text-sm font-medium text-emerald-600">
+              <p className="mt-3 text-sm font-medium text-success">
                 Indexed {reindex.data?.chunks} chunks into the knowledge base.
               </p>
             )}
             {reindex.isError && (
-              <p className="mt-3 text-sm font-medium text-red-600">
+              <p className="mt-3 text-sm font-medium text-danger">
                 {apiErrorMessage(reindex.error)}
               </p>
             )}
           </div>
 
-          <div className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-5">
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
             {cards.map((card) => (
               <Link
                 key={card.key}
                 to={card.to}
-                className="group rounded-xl border border-zinc-200 bg-white p-5 transition-all hover:-translate-y-0.5 hover:shadow-md"
+                className="group card p-5 transition-colors hover:border-line-strong hover:bg-mist/30"
               >
-                <span className={`mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br ${card.color} text-white`}>
+                <span className={`mb-4 flex h-10 w-10 items-center justify-center rounded-lg ${card.color} text-paper`}>
                   <card.icon size={19} />
                 </span>
-                <p className="text-2xl font-bold text-zinc-900">{stats?.[card.key] ?? 0}</p>
-                <p className="flex items-center gap-1 text-sm text-zinc-500">
+                <p className="font-mono text-2xl font-semibold tracking-tight text-deep">{stats?.[card.key] ?? 0}</p>
+                <p className="flex items-center gap-1 text-sm text-muted">
                   {card.label}
-                  <ArrowUpRight size={13} className="text-zinc-300 transition-colors group-hover:text-violet-500" />
+                  <ArrowUpRight size={13} className="text-line-strong transition-colors group-hover:text-navy" />
                 </p>
               </Link>
             ))}
           </div>
 
-          <div className="mt-8 overflow-hidden rounded-xl border border-zinc-200 bg-white">
-            <div className="flex items-center justify-between border-b border-zinc-200 px-6 py-4">
-              <h2 className="font-display text-base font-bold text-zinc-900">Recent messages</h2>
-              <Link to="/admin/messages" className="text-sm font-medium text-violet-600 hover:text-violet-700">
+          <div className="card mt-8 overflow-hidden">
+            <div className="flex items-center justify-between border-b border-line px-6 py-4">
+              <h2 className="font-display text-base font-semibold text-deep">Recent messages</h2>
+              <Link to="/admin/messages" className="text-sm font-semibold text-navy transition-colors hover:text-deep">
                 View all
               </Link>
             </div>
             {(messages ?? []).length === 0 ? (
-              <p className="px-6 py-10 text-center text-sm text-zinc-400">No messages yet.</p>
+              <p className="px-6 py-10 text-center text-sm text-muted">No messages yet.</p>
             ) : (
-              <ul className="divide-y divide-zinc-100">
+              <ul className="divide-y divide-line">
                 {(messages ?? []).slice(0, 5).map((message) => (
                   <li key={message.id} className="flex items-center justify-between gap-4 px-6 py-4">
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-zinc-900">
+                      <p className="truncate text-sm font-semibold text-deep">
                         {message.name}
-                        <span className="ml-2 font-normal text-zinc-400">{message.email}</span>
+                        <span className="ml-2 font-normal text-muted">{message.email}</span>
                       </p>
-                      <p className="mt-0.5 truncate text-sm text-zinc-500">{message.message}</p>
+                      <p className="mt-0.5 truncate text-sm text-muted">{message.message}</p>
                     </div>
                     <div className="flex shrink-0 items-center gap-3">
                       {!message.read && (
-                        <span className="rounded-full bg-violet-50 px-2.5 py-0.5 text-xs font-semibold text-violet-600">New</span>
+                        <span className="rounded border border-line bg-mist/40 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wide text-navy">New</span>
                       )}
-                      <span className="text-xs text-zinc-400">{formatDate(message.createdAt)}</span>
+                      <span className="font-mono text-[11px] text-muted">{formatDate(message.createdAt)}</span>
                     </div>
                   </li>
                 ))}

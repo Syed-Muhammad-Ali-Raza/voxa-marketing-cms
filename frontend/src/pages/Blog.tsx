@@ -14,23 +14,23 @@ function formatDate(iso: string) {
 function BlogCard({ post, index }: { post: Blog; index: number }) {
   return (
     <Reveal delay={index * 0.05} className="h-full">
-      <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] transition-all duration-300 hover:-translate-y-1 hover:border-violet-500/40">
+      <article className="group card flex h-full flex-col overflow-hidden transition-colors duration-200 hover:border-line-strong">
         {post.image ? (
-          <img src={post.image} alt={post.title} className="h-48 w-full object-cover" loading="lazy" />
+          <img src={post.image} alt={post.title} className="h-48 w-full border-b border-line object-cover" loading="lazy" />
         ) : (
-          <div className="flex h-48 items-center justify-center bg-gradient-to-br from-violet-600/20 via-indigo-600/15 to-cyan-500/10">
-            <span className="font-display text-5xl font-bold text-violet-400/40">V</span>
+          <div className="flex h-48 items-center justify-center border-b border-line bg-mist/40">
+            <span className="font-display text-5xl font-semibold text-navy">V</span>
           </div>
         )}
         <div className="flex flex-1 flex-col p-6">
-          <p className="mb-3 flex items-center gap-1.5 text-xs text-zinc-500">
+          <p className="mb-3 flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
             <CalendarDays size={13} /> {formatDate(post.createdAt)}
           </p>
-          <h3 className="mb-2 font-display text-lg font-semibold leading-snug text-white">
+          <h3 className="display mb-2 text-lg leading-snug">
             {post.title}
           </h3>
-          <p className="mb-5 flex-1 text-sm leading-relaxed text-zinc-400">{post.description}</p>
-          <div>
+          <p className="mb-5 flex-1 text-sm leading-relaxed text-muted">{post.description}</p>
+          <div className="border-t border-line pt-4">
             <Button to={`/blog/${post.slug}`} variant="ghost" size="sm" className="px-0">
               Read article <ArrowRight size={15} />
             </Button>
@@ -55,7 +55,7 @@ export function Blog() {
         {isLoading ? (
           <Spinner />
         ) : (data ?? []).length === 0 ? (
-          <p className="text-center text-zinc-500">No articles published yet.</p>
+          <p className="text-center font-mono text-[11px] uppercase tracking-[0.14em] text-muted">No articles published yet.</p>
         ) : (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {(data ?? []).map((post, index) => (

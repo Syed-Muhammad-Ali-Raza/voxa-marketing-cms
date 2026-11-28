@@ -7,8 +7,7 @@ interface Props {
   onChange: (name: string, value: unknown) => void;
 }
 
-const inputClass =
-  'w-full rounded-lg border border-zinc-300 px-3 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20';
+const inputClass = 'field-input';
 
 export function ResourceFormFields({ fields, values, onChange }: Props) {
   return (
@@ -23,9 +22,9 @@ export function ResourceFormFields({ fields, values, onChange }: Props) {
                 type="checkbox"
                 checked={Boolean(value)}
                 onChange={(e) => onChange(field.name, e.target.checked)}
-                className="h-4 w-4 rounded border-zinc-300 accent-violet-600"
+                className="h-4 w-4 rounded border-line-strong accent-navy"
               />
-              <span className="text-sm font-medium text-zinc-700">{field.label}</span>
+              <span className="text-sm font-medium text-deep">{field.label}</span>
             </label>
           );
         }
@@ -33,7 +32,7 @@ export function ResourceFormFields({ fields, values, onChange }: Props) {
         if (field.type === 'textarea' || field.type === 'lines') {
           return (
             <label key={field.name} className="block">
-              <span className="mb-1.5 block text-sm font-medium text-zinc-700">{field.label}</span>
+              <span className="mb-1.5 block font-mono text-xs font-medium text-muted">{field.label}</span>
               <textarea
                 rows={field.rows ?? 4}
                 value={String(value ?? '')}
@@ -42,7 +41,7 @@ export function ResourceFormFields({ fields, values, onChange }: Props) {
                 className={cn(inputClass, 'resize-y')}
               />
               {field.type === 'lines' && (
-                <span className="mt-1 block text-xs text-zinc-400">One feature per line</span>
+                <span className="mt-1 block font-mono text-[11px] text-muted">One feature per line</span>
               )}
             </label>
           );
@@ -50,7 +49,7 @@ export function ResourceFormFields({ fields, values, onChange }: Props) {
 
         return (
           <label key={field.name} className="block">
-            <span className="mb-1.5 block text-sm font-medium text-zinc-700">{field.label}</span>
+            <span className="mb-1.5 block font-mono text-xs font-medium text-muted">{field.label}</span>
             <input
               type={field.type === 'number' ? 'number' : 'text'}
               value={String(value ?? '')}

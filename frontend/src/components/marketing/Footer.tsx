@@ -25,24 +25,27 @@ const columns = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/5 bg-zinc-950">
+    <footer className="bg-deep text-paper">
       <Container className="py-16">
-        <div className="grid gap-12 md:grid-cols-[1.5fr_1fr_1fr]">
+        <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
-            <Logo />
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-zinc-400">
-              AI voice agents for modern businesses. Answer every call, book every
-              appointment, and delight every customer — around the clock.
+            <Logo inverse />
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-paper/60">
+              AI voice agents for modern businesses. Answer every call, book every appointment, and give every
+              customer a better line.
             </p>
           </div>
 
-          {columns.map((col) => (
-            <div key={col.title}>
-              <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-zinc-300">{col.title}</h3>
+          {columns.map((column) => (
+            <div key={column.title}>
+              <h3 className="eyebrow mb-5 text-paper/70">{column.title}</h3>
               <ul className="space-y-3">
-                {col.links.map((link) => (
+                {column.links.map((link) => (
                   <li key={link.to}>
-                    <Link to={link.to} className="text-sm text-zinc-500 transition-colors hover:text-white">
+                    <Link
+                      to={link.to}
+                      className="text-sm text-paper/70 transition-colors hover:text-paper"
+                    >
                       {link.label}
                     </Link>
                   </li>
@@ -52,9 +55,9 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/5 pt-8 text-sm text-zinc-600 sm:flex-row">
-          <p>© {new Date().getFullYear()} Voxa Inc. All rights reserved.</p>
-          <p>Built with React, Express & Prisma.</p>
+        <div className="mt-14 flex flex-col gap-3 border-t border-paper/15 pt-7 font-mono text-[11px] uppercase tracking-[0.12em] text-paper/70 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} Voxa Inc.</p>
+          <p>React · Express · Prisma</p>
         </div>
       </Container>
     </footer>

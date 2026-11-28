@@ -14,10 +14,10 @@ export function Pricing() {
         subtitle="Every plan includes the full platform. Your volume determines the price — nothing is locked behind 'Enterprise'."
       />
       <PricingSection />
-      <Section eyebrow="Included" title="On every plan" className="bg-zinc-900/30">
+      <Section eyebrow="Included" title="On every plan" className="bg-mist/40">
         <div className="mx-auto grid max-w-4xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {included.map((item) => (
-            <div key={item} className="rounded-xl border border-white/10 bg-white/[0.03] px-5 py-4 text-sm text-zinc-300">
+            <div key={item} className="card px-5 py-4 text-sm text-deep">
               {item}
             </div>
           ))}

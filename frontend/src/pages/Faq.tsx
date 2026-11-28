@@ -15,7 +15,7 @@ export function Faq() {
         title="Answers, before you even ask"
         subtitle="Can't find what you're looking for? Reach out — a real person answers."
       />
-      <Section>
+      <Section className="bg-mist/40">
         {isLoading ? <Spinner /> : <FaqAccordion items={data ?? []} />}
       </Section>
       <CtaBanner />

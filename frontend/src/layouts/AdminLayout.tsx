@@ -44,12 +44,12 @@ export function AdminLayout() {
   }, [logout]);
 
   return (
-    <div className="flex min-h-screen bg-zinc-100">
-      <aside className="fixed inset-y-0 left-0 z-40 flex w-60 flex-col bg-zinc-900">
-        <div className="flex h-16 items-center px-6">
-          <Logo />
+    <div className="flex min-h-screen bg-mist/40">
+      <aside className="fixed inset-y-0 left-0 z-40 flex w-60 flex-col border-r border-white/10 bg-deep text-paper">
+        <div className="flex h-16 items-center border-b border-white/10 px-6">
+          <Logo inverse />
         </div>
-        <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
+        <nav className="flex-1 space-y-0.5 overflow-y-auto px-3 py-5">
           {nav.map((item) => (
             <NavLink
               key={item.to}
@@ -57,7 +57,7 @@ export function AdminLayout() {
               className={({ isActive }) =>
                 cn(
                   'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
-                  isActive ? 'bg-violet-600/20 text-violet-300' : 'text-zinc-400 hover:bg-white/5 hover:text-white',
+                  isActive ? 'bg-paper/10 text-paper' : 'text-paper/60 hover:bg-paper/5 hover:text-paper',
                 )
               }
             >
@@ -68,17 +68,17 @@ export function AdminLayout() {
         </nav>
         <div className="border-t border-white/10 p-4">
           <div className="mb-3 flex items-center gap-3">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-indigo-600 text-xs font-bold text-white">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-paper/10 font-mono text-xs font-semibold text-paper">
               {(user?.name ?? 'A').charAt(0).toUpperCase()}
             </span>
             <div className="min-w-0">
-              <p className="truncate text-sm font-semibold text-white">{user?.name ?? 'Admin'}</p>
-              <p className="truncate text-xs text-zinc-500">{user?.role ?? ''}</p>
+              <p className="truncate text-sm font-semibold text-paper">{user?.name ?? 'Admin'}</p>
+              <p className="truncate font-mono text-[11px] text-paper/70">{user?.role ?? ''}</p>
             </div>
           </div>
           <button
             onClick={logout}
-            className="flex w-full items-center justify-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-sm font-medium text-zinc-400 transition-colors hover:bg-white/5 hover:text-white"
+            className="flex w-full items-center justify-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-sm font-medium text-paper/70 transition-colors hover:bg-paper/10 hover:text-paper"
           >
             <LogOut size={14} /> Sign out
           </button>
@@ -86,13 +86,13 @@ export function AdminLayout() {
       </aside>
 
       <div className="ml-60 flex min-h-screen flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-zinc-200 bg-white/80 px-8 backdrop-blur">
-          <p className="text-sm text-zinc-500">
-            Voxa <span className="mx-2 text-zinc-300">/</span> Admin CMS
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-line bg-paper px-8">
+          <p className="font-mono text-xs text-muted">
+            Voxa <span className="mx-2 text-line-strong">/</span> Admin CMS
           </p>
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-sm font-medium text-zinc-500 transition-colors hover:text-violet-600"
+            className="inline-flex items-center gap-2 text-sm font-medium text-muted transition-colors hover:text-navy"
           >
             View site <ExternalLink size={14} />
           </Link>

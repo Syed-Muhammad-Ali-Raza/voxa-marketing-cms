@@ -36,23 +36,25 @@ export function UseCases() {
       eyebrow="Use cases"
       title="Built for real businesses"
       subtitle="Whatever your industry, if your phone rings, Voxa makes it work harder."
-      className="bg-zinc-900/30"
+      className="bg-paper"
     >
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2">
         {cases.map((c, index) => (
           <Reveal key={c.title} delay={index * 0.07}>
             <Link
               to="/solutions"
-              className="group flex h-full flex-col rounded-2xl border border-white/5 bg-white/[0.03] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-violet-500/40 hover:bg-white/[0.05]"
+              className="group flex h-full flex-col bg-paper p-7 transition-colors duration-300 hover:bg-mist/30"
             >
-              <div className="mb-5 flex items-center justify-between">
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-fuchsia-500/20 to-cyan-500/20 text-fuchsia-400 transition-colors group-hover:from-fuchsia-500 group-hover:to-cyan-500 group-hover:text-white">
-                  <c.icon size={22} />
+              <div className="mb-6 flex items-start justify-between gap-4">
+                <span className="flex h-11 w-11 items-center justify-center rounded-lg border border-line bg-mist/40 text-navy transition-colors group-hover:border-line-strong">
+                  <c.icon size={20} />
                 </span>
-                <span className="rounded-full border border-white/10 px-3 py-1 text-xs text-zinc-400">{c.tag}</span>
+                <span className="rounded-lg border border-line px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
+                  {c.tag}
+                </span>
               </div>
-              <h3 className="mb-2 font-display text-lg font-semibold text-white">{c.title}</h3>
-              <p className="text-sm leading-relaxed text-zinc-400">{c.description}</p>
+              <h3 className="display text-lg">{c.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{c.description}</p>
             </Link>
           </Reveal>
         ))}

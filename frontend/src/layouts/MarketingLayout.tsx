@@ -5,7 +5,7 @@ import { Footer } from '../components/marketing/Footer';
 
 export function MarketingLayout() {
   return (
-    <div className="flex min-h-screen flex-col bg-zinc-950">
+    <div className="flex min-h-screen flex-col bg-paper text-deep">
       <Navbar />
       <main className="flex-1">
         <Outlet />

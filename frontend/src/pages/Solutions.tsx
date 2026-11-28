@@ -12,6 +12,7 @@ export function Solutions() {
         subtitle="One platform, four proven patterns. Pick the workflow you want to automate and let Voxa handle the calls."
       />
       <UseCases />
+      <div className="border-t border-line" aria-hidden="true" />
       <HowItWorks />
       <CtaBanner />
     </>

@@ -36,17 +36,17 @@ const buildPayload = (config: ResourceConfig, values: Record<string, unknown>): 
 
 const CellValue = ({ value }: { value: unknown }) => {
   if (value === null || value === undefined || value === '') {
-    return <span className="text-zinc-300">—</span>;
+    return <span className="text-line-strong">—</span>;
   }
   if (typeof value === 'boolean') {
     return value ? (
-      <span className="inline-flex rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-600">Yes</span>
+      <span className="inline-flex rounded border border-line bg-mist/40 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-navy">Yes</span>
     ) : (
-      <span className="inline-flex rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-medium text-zinc-500">No</span>
+      <span className="inline-flex rounded border border-line px-2.5 py-0.5 font-mono text-[11px] font-medium text-muted">No</span>
     );
   }
-  if (typeof value === 'object') return <span className="text-zinc-500">{JSON.stringify(value)}</span>;
-  return <span className="text-zinc-800">{String(value)}</span>;
+  if (typeof value === 'object') return <span className="text-muted">{JSON.stringify(value)}</span>;
+  return <span className="text-deep">{String(value)}</span>;
 };
 
 function ResourceManager({ config }: { config: ResourceConfig }) {
@@ -92,23 +92,23 @@ function ResourceManager({ config }: { config: ResourceConfig }) {
     <div>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-bold text-zinc-900">{config.label}</h1>
-          <p className="mt-1 text-sm text-zinc-500">
+          <h1 className="font-display text-2xl font-semibold tracking-tight text-deep">{config.label}</h1>
+          <p className="mt-1 text-sm text-muted">
             {isLoading ? 'Loading…' : `${(data ?? []).length} item${(data ?? []).length === 1 ? '' : 's'} managed by the CMS.`}
           </p>
         </div>
         <button
           onClick={openCreate}
-          className="inline-flex items-center gap-2 rounded-lg bg-violet-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-violet-700"
+          className="inline-flex items-center gap-2 rounded-lg bg-navy px-4 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-deep"
         >
           <Plus size={16} /> Add {config.singular.toLowerCase()}
         </button>
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-zinc-200 bg-white">
+      <div className="card overflow-hidden">
         <table className="w-full text-left text-sm">
           <thead>
-            <tr className="border-b border-zinc-200 bg-zinc-50 text-xs uppercase tracking-wide text-zinc-500">
+            <tr className="border-b border-line bg-mist/40 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
               {config.columns.map((col) => (
                 <th key={col.key} className="px-5 py-3 font-semibold">{col.label}</th>
               ))}
@@ -124,13 +124,13 @@ function ResourceManager({ config }: { config: ResourceConfig }) {
               </tr>
             ) : (data ?? []).length === 0 ? (
               <tr>
-                <td colSpan={config.columns.length + 1} className="px-5 py-12 text-center text-zinc-400">
+                <td colSpan={config.columns.length + 1} className="px-5 py-12 text-center text-muted">
                   Nothing here yet. Click "Add {config.singular.toLowerCase()}" to create the first one.
                 </td>
               </tr>
             ) : (
               (data ?? []).map((record) => (
-                <tr key={record.id} className="border-b border-zinc-100 transition-colors last:border-0 hover:bg-zinc-50/60">
+                <tr key={record.id} className="border-b border-line transition-colors last:border-0 hover:bg-mist/30">
                   {config.columns.map((col) => (
                     <td key={col.key} className="px-5 py-3.5">
                       <CellValue value={record[col.key]} />
@@ -140,14 +140,14 @@ function ResourceManager({ config }: { config: ResourceConfig }) {
                     <div className="flex justify-end gap-1">
                       <button
                         onClick={() => openEdit(record)}
-                        className="flex h-8 w-8 items-center justify-center rounded-lg text-zinc-500 transition-colors hover:bg-violet-50 hover:text-violet-600"
+                        className="flex h-8 w-8 items-center justify-center rounded-lg text-muted transition-colors hover:bg-mist/60 hover:text-navy"
                         aria-label="Edit"
                       >
                         <Pencil size={15} />
                       </button>
                       <button
                         onClick={() => setDeleting(record)}
-                        className="flex h-8 w-8 items-center justify-center rounded-lg text-zinc-500 transition-colors hover:bg-red-50 hover:text-red-600"
+                        className="flex h-8 w-8 items-center justify-center rounded-lg text-muted transition-colors hover:bg-danger/10 hover:text-danger"
                         aria-label="Delete"
                       >
                         <Trash2 size={15} />
@@ -169,19 +169,19 @@ function ResourceManager({ config }: { config: ResourceConfig }) {
       >
         <form onSubmit={submit} className="space-y-5">
           <ResourceFormFields fields={config.fields} values={formValues} onChange={setField} />
-          {formError && <p className="text-sm text-red-600">{formError}</p>}
-          <div className="flex justify-end gap-3 border-t border-zinc-100 pt-4">
+          {formError && <p className="text-sm font-medium text-danger">{formError}</p>}
+          <div className="flex justify-end gap-3 border-t border-line pt-4">
             <button
               type="button"
               onClick={() => setFormOpen(false)}
-              className="rounded-lg border border-zinc-200 px-4 py-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50"
+              className="rounded-lg border border-line-strong px-4 py-2 text-sm font-medium text-deep transition-colors hover:bg-mist/40"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={pending}
-              className="rounded-lg bg-violet-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-violet-700 disabled:opacity-50"
+              className="rounded-lg bg-navy px-4 py-2 text-sm font-semibold text-paper transition-colors hover:bg-deep disabled:opacity-50"
             >
               {pending ? 'Saving…' : editing ? 'Save changes' : 'Create'}
             </button>
