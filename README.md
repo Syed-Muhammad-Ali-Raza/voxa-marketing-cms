@@ -16,6 +16,7 @@ The project is designed to demonstrate clean architecture, typed end-to-end deve
 - [API overview](#api-overview)
 - [Scripts](#scripts)
 - [Deployment](#deployment)
+- [Railway deployment](#railway-deployment)
 - [AI automation](#ai-automation)
 - [Security](#security)
 - [Contributing](#contributing)
@@ -27,7 +28,7 @@ The project is designed to demonstrate clean architecture, typed end-to-end deve
 |-------|-------|
 | Frontend | React 19, Vite 8, TypeScript, React Router 7, Tailwind CSS v4, React Query, Zustand, Framer Motion, Axios, Lucide |
 | Backend | Node.js, Express 5, TypeScript, Prisma ORM, PostgreSQL, JWT, bcrypt, Zod |
-| Infrastructure | Docker Compose for local PostgreSQL |
+| Infrastructure | Docker Compose for local PostgreSQL, Railway config for hosted API |
 
 ## Architecture
 
@@ -73,6 +74,7 @@ The dashboard shows indexed chunks, last sync time, RAG and LLM status, and the 
 |   |-- prisma/
 |   |   |-- schema.prisma
 |   |   `-- seed.ts
+|   |-- railway.json
 |   `-- src/
 |       |-- config/
 |       |-- lib/
@@ -93,6 +95,7 @@ The dashboard shows indexed chunks, last sync time, RAG and LLM status, and the 
 |       `-- routes/
 |
 |-- docs/
+|   |-- railway.md
 |   `-- screenshots/
 |-- docker-compose.yml
 |-- LICENSE
@@ -249,16 +252,20 @@ https://syed-muhammad-ali-raza.github.io/voxa-marketing-cms/
 GitHub Pages serves the static React bundle only. For dynamic content, admin data, and chat answers to work in production, build the frontend with `GITHUB_PAGES=1` and a reachable backend URL:
 
 ```bash
-GITHUB_PAGES=1 VITE_API_URL=https://your-api.example.com npm run build
+GITHUB_PAGES=1 VITE_API_URL=https://your-api.example.com/api npm run build
 ```
 
 On Windows PowerShell, set the variables first:
 
 ```powershell
 $env:GITHUB_PAGES = '1'
-$env:VITE_API_URL = 'https://your-api.example.com'
+$env:VITE_API_URL = 'https://your-api.example.com/api'
 npm run build
 ```
+
+## Railway deployment
+
+The backend includes `backend/railway.json` for Railway. Set the Node service root directory to `backend`, add a Railway PostgreSQL database, and follow [docs/RAILWAY.md](docs/RAILWAY.md) for environment variables, seeding, and the Pages rebuild.
 
 ## AI automation
 
