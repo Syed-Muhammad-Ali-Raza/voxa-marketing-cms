@@ -13,6 +13,9 @@ import { BlogDetail } from '../pages/BlogDetail';
 import { Faq } from '../pages/Faq';
 import { NotFound } from '../pages/NotFound';
 
+// Vite injects BASE_URL from vite.config.ts; it is the repo subpath on Pages.
+const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || undefined;
+
 export const router = createBrowserRouter([
   {
     element: <MarketingLayout />,
@@ -68,4 +71,4 @@ export const router = createBrowserRouter([
     ],
   },
   { path: '*', element: <NotFound /> },
-]);
+], { basename });
