@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Mail, MailOpen, Trash2 } from 'lucide-react';
+import { Bot, Mail, MailOpen, Trash2 } from 'lucide-react';
 import { useMessageMutations, useMessages } from '../../hooks/useContent';
 import { apiErrorMessage } from '../../lib/api';
 import { ConfirmDialog } from '../../components/admin/ConfirmDialog';
@@ -50,12 +50,31 @@ export function AdminMessages() {
                     <span className="ml-auto font-mono text-[11px] text-muted">{formatDateTime(message.createdAt)}</span>
                   </div>
                   <p className="mt-2 text-sm leading-relaxed text-muted">{message.message}</p>
+                  {message.analysis && (
+                    <div className="mt-3 rounded-lg border border-line bg-paper px-3 py-2.5">
+                      <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-wide text-muted">
+                        <span className="inline-flex items-center gap-1 rounded border border-line px-2 py-0.5 text-navy">
+                          <Bot size={11} /> {message.analysis.intent}
+                        </span>
+                        <span className="rounded border border-line px-2 py-0.5">
+                          Urgency: {message.analysis.urgency}
+                        </span>
+                        <span className="rounded border border-line px-2 py-0.5">
+                          {message.analysis.source}
+                        </span>
+                      </div>
+                      <p className="mt-1.5 text-xs leading-relaxed text-deep">
+                        Suggested reply: {message.analysis.suggestedReply}
+                      </p>
+                    </div>
+                  )}
                 </div>
                 <div className="flex shrink-0 items-start gap-1">
                   <button
                     onClick={() => mutations.toggle.mutate({ id: message.id, read: !message.read })}
                     className="flex h-8 w-8 items-center justify-center rounded-lg text-muted transition-colors hover:bg-mist/60 hover:text-navy"
                     title={message.read ? 'Mark as unread' : 'Mark as read'}
+                    aria-label={message.read ? 'Mark as unread' : 'Mark as read'}
                   >
                     {message.read ? <Mail size={15} /> : <MailOpen size={15} />}
                   </button>
@@ -63,6 +82,7 @@ export function AdminMessages() {
                     onClick={() => setDeleting(message)}
                     className="flex h-8 w-8 items-center justify-center rounded-lg text-muted transition-colors hover:bg-danger/10 hover:text-danger"
                     title="Delete"
+                    aria-label="Delete message"
                   >
                     <Trash2 size={15} />
                   </button>

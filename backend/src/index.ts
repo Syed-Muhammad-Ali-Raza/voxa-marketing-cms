@@ -6,15 +6,18 @@ import { indexIfEmpty } from './services/rag.service';
 async function main() {
   validateEnv();
   await prisma.$connect();
+
+  if (env.ragEnabled) {
+    try {
+      await indexIfEmpty();
+    } catch (err) {
+      console.error('Failed to build the RAG index:', err);
+    }
+  }
+
   app.listen(env.port, () => {
     console.log(`🚀 Voxa API running on http://localhost:${env.port} (${env.nodeEnv})`);
   });
-
-  if (env.ragEnabled) {
-    indexIfEmpty().catch((err) => {
-      console.error('Failed to build the RAG index:', err);
-    });
-  }
 }
 
 main().catch((err) => {

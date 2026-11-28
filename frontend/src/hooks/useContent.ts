@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import type { ResourceRecord } from '../types';
+import type { BlogIdeas, ChatRequest, ResourceRecord } from '../types';
 import { adminApi, contentApi } from '../services/content';
 
 const keys = {
@@ -12,6 +12,8 @@ const keys = {
   stats: ['stats'] as const,
   resource: (path: string) => ['admin', path] as const,
   messages: ['messages'] as const,
+  aiStatus: ['ai-status'] as const,
+  blogIdeas: (id: number) => ['ai-blog-ideas', id] as const,
 };
 
 /** Public marketing content */
@@ -30,10 +32,44 @@ export const useContactMutation = () =>
   });
 
 export const useChatMutation = () =>
-  useMutation({ mutationFn: (message: string) => contentApi.chat(message) });
+  useMutation({ mutationFn: (payload: ChatRequest) => contentApi.chat(payload) });
 
-export const useReindexMutation = () =>
-  useMutation({ mutationFn: () => adminApi.reindex() });
+/** Admin AI */
+export const useAiStatus = () => useQuery({ queryKey: keys.aiStatus, queryFn: adminApi.aiStatus });
+
+export const useReindexMutation = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: () => adminApi.reindex(),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: keys.aiStatus }),
+  });
+};
+
+export const useBlogIdeas = (id?: number) =>
+  useQuery({
+    queryKey: keys.blogIdeas(id ?? 0),
+    queryFn: () => adminApi.getBlogIdeas(id as number),
+    enabled: Boolean(id),
+  });
+
+export const useGenerateBlogIdeas = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, draft }: { id?: number; draft: { title: string; description: string; content: string } }) =>
+      id ? adminApi.generateSavedBlogIdeas(id) : adminApi.generateBlogIdeas(draft),
+    onSuccess: (_data, variables) => {
+      if (variables.id) queryClient.invalidateQueries({ queryKey: keys.blogIdeas(variables.id) });
+    },
+  });
+};
+
+export const useSaveBlogIdeas = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, ideas }: { id: number; ideas: BlogIdeas }) => adminApi.saveBlogIdeas(id, ideas),
+    onSuccess: (_data, variables) => queryClient.invalidateQueries({ queryKey: keys.blogIdeas(variables.id) }),
+  });
+};
 
 export const useLlmModels = () =>
   useQuery({ queryKey: ['llm-models'] as const, queryFn: adminApi.llmModels });
@@ -47,6 +83,7 @@ export const useSetLlmModel = () => {
         if (old && typeof old === 'object' && 'current' in old) return { ...old, current: result.current };
         return old;
       });
+      queryClient.invalidateQueries({ queryKey: keys.aiStatus });
     },
   });
 };
@@ -59,7 +96,10 @@ export const useResourceList = <T>(path: string) =>
 
 export const useResourceMutations = (path: string) => {
   const queryClient = useQueryClient();
-  const invalidate = () => queryClient.invalidateQueries({ queryKey: keys.resource(path) });
+  const invalidate = () => {
+    queryClient.invalidateQueries({ queryKey: keys.resource(path) });
+    queryClient.invalidateQueries({ queryKey: keys.aiStatus });
+  };
 
   return {
     create: useMutation({

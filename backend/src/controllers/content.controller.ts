@@ -1,4 +1,5 @@
 import { ApiError, asyncHandler } from '../middleware/error';
+import { syncResource, type IndexableResource } from '../services/rag.service';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -15,7 +16,16 @@ type Delegate = {
   count(args?: any): Promise<number>;
 };
 
-export const createResourceController = (delegate: Delegate) => ({
+const sync = async (kind: IndexableResource | undefined, id: number) => {
+  if (!kind) return;
+  try {
+    await syncResource(kind, id);
+  } catch (error) {
+    console.error(`RAG sync failed for ${kind} #${id}:`, error);
+  }
+};
+
+export const createResourceController = (delegate: Delegate, indexKind?: IndexableResource) => ({
   list: asyncHandler(async (_req, res) => {
     const items = await delegate.findMany({ orderBy: { createdAt: 'desc' } });
     res.json(items);
@@ -29,16 +39,21 @@ export const createResourceController = (delegate: Delegate) => ({
 
   create: asyncHandler(async (req, res) => {
     const item = await delegate.create({ data: req.body });
+    await sync(indexKind, item.id);
     res.status(201).json(item);
   }),
 
   update: asyncHandler(async (req, res) => {
-    const item = await delegate.update({ where: { id: Number(req.params.id) }, data: req.body });
+    const id = Number(req.params.id);
+    const item = await delegate.update({ where: { id }, data: req.body });
+    await sync(indexKind, id);
     res.json(item);
   }),
 
   remove: asyncHandler(async (req, res) => {
-    await delegate.delete({ where: { id: Number(req.params.id) } });
+    const id = Number(req.params.id);
+    await delegate.delete({ where: { id } });
+    await sync(indexKind, id);
     res.status(204).end();
   }),
 });

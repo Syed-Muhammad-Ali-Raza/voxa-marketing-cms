@@ -15,14 +15,8 @@ const ROUTER_MODEL: LlmModelInfo = {
   free: true,
 };
 
-/** Built-in fallback list in case the OpenRouter catalog can't be fetched. */
-const FALLBACK_FREE_MODELS: LlmModelInfo[] = [
-  { id: 'nvidia/nemotron-3-ultra-550b-a55b:free', name: 'NVIDIA Nemotron 3 Ultra 550B', context: 1_000_000, free: true },
-  { id: 'google/gemma-4-31b:free', name: 'Google Gemma 4 31B', context: 262_144, free: true },
-  { id: 'minimax/minimax-m3:free', name: 'MiniMax M3', context: 1_000_000, free: true },
-  { id: 'qwen/qwen3-coder:free', name: 'Qwen3 Coder 480B', context: 262_144, free: true },
-  { id: 'thinking-machines/inkling:free', name: 'Thinking Machines Inkling', context: 1_000_000, free: true },
-];
+/** Safe fallback when the live OpenRouter catalog cannot be fetched. */
+const FALLBACK_FREE_MODELS: LlmModelInfo[] = [ROUTER_MODEL];
 
 const MODEL_RECONCILE = 'llm.model';
 const CACHE_TTL_MS = 60 * 60 * 1000;
@@ -66,7 +60,12 @@ export async function listLlmModels(): Promise<LlmModelInfo[]> {
       }>;
     };
 
-    const free = data.data.filter((m) => Number(m.pricing?.prompt) === 0 && Number(m.pricing?.completion) === 0);
+    const free = data.data.filter(
+      (m) =>
+        m.id !== ROUTER_MODEL.id &&
+        Number(m.pricing?.prompt) === 0 &&
+        Number(m.pricing?.completion) === 0,
+    );
     const models: LlmModelInfo[] = [
       ROUTER_MODEL,
       ...free

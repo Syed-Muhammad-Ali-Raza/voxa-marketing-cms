@@ -8,6 +8,7 @@ The project is designed to demonstrate clean architecture, typed end-to-end deve
 
 - [Tech stack](#tech-stack)
 - [Architecture](#architecture)
+- [Screenshots](#screenshots)
 - [Project structure](#project-structure)
 - [Prerequisites](#prerequisites)
 - [Quick start](#quick-start)
@@ -15,6 +16,7 @@ The project is designed to demonstrate clean architecture, typed end-to-end deve
 - [API overview](#api-overview)
 - [Scripts](#scripts)
 - [Deployment](#deployment)
+- [AI automation](#ai-automation)
 - [Security](#security)
 - [Contributing](#contributing)
 - [License](#license)
@@ -43,6 +45,26 @@ PostgreSQL
 
 The frontend consumes public content endpoints for marketing pages and protected admin endpoints for CMS operations. Authentication uses a JWT stored in the client, and all mutation routes validate input with Zod.
 
+## Screenshots
+
+### Marketing site
+
+![Voxa marketing homepage](docs/screenshots/public-home.png)
+
+The public site uses the blue and white system across the hero, navigation, pricing, and FAQ sections.
+
+### AI assistant
+
+![Voxa assistant with source links](docs/screenshots/assistant-chat.png)
+
+The on-site assistant answers from indexed CMS content and links each answer back to its source page.
+
+### Admin dashboard
+
+![Voxa admin AI status](docs/screenshots/admin-dashboard.png)
+
+The dashboard shows indexed chunks, last sync time, RAG and LLM status, and the selected model.
+
 ## Project structure
 
 ```text
@@ -70,6 +92,8 @@ The frontend consumes public content endpoints for marketing pages and protected
 |       |-- pages/
 |       `-- routes/
 |
+|-- docs/
+|   `-- screenshots/
 |-- docker-compose.yml
 |-- LICENSE
 |-- SECURITY.md
@@ -127,6 +151,8 @@ JWT_SECRET="a-long-random-string"
 JWT_EXPIRES_IN="7d"
 CLIENT_URL="http://localhost:5173"
 PORT=5000
+RAG_TOP_K=4
+RAG_MIN_SCORE=0.22
 ```
 
 `JWT_SECRET` is required and should be at least 32 characters in production. Generate one with:
@@ -155,6 +181,7 @@ GET  /api/pricing
 GET  /api/testimonials
 GET  /api/faqs
 POST /api/contact
+POST /api/chat
 ```
 
 Authentication:
@@ -176,6 +203,17 @@ PATCH  /api/admin/:resource/:id
 DELETE /api/admin/:resource/:id
 GET    /api/admin/blogs
 GET|PATCH|DELETE /api/admin/messages
+```
+
+AI automation endpoints require the same admin token:
+
+```text
+GET    /api/admin/ai/status
+POST   /api/admin/reindex
+POST   /api/admin/ai/blog-ideas
+GET    /api/admin/ai/blog/:id
+POST   /api/admin/ai/blog/:id
+PATCH  /api/admin/ai/blog/:id
 ```
 
 Valid resource names are `blogs`, `features`, `pricing`, `testimonials`, and `faqs`. All mutation routes are Zod-validated and return readable `400` responses for invalid input.
@@ -221,6 +259,16 @@ $env:GITHUB_PAGES = '1'
 $env:VITE_API_URL = 'https://your-api.example.com'
 npm run build
 ```
+
+## AI automation
+
+The site assistant uses local MiniLM embeddings stored in PostgreSQL. It combines semantic similarity with keyword matching, limits repeated chunks from one source, and applies a minimum relevance score. Chat answers include the last few turns so follow-up questions work naturally. Sources are clickable links back to the relevant marketing page.
+
+CMS edits automatically refresh only the affected index chunks. Blogs, features, pricing plans, and FAQs stay in sync without a manual reindex. The dashboard shows the indexed chunk count, last sync time, RAG status, LLM status, and model, with Reindex kept as a recovery action.
+
+Contact submissions are classified as sales, support, or general, with low, medium, or high urgency and a suggested reply. Blog drafts can generate a meta description, slug options, tags, and a short summary. Generated values remain editable in the admin form and can be saved per post.
+
+All automation works offline using local rules and retrieval excerpts. Set `LLM_API_KEY` and `LLM_PROVIDER` to enable generated answers, contact replies, and blog suggestions. If the LLM call fails, the API falls back to the local rules automatically.
 
 ## Security
 

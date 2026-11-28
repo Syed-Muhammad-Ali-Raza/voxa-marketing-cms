@@ -1,5 +1,8 @@
 import type {
+  AiStatus,
   Blog,
+  BlogIdeas,
+  ChatRequest,
   ChatResponse,
   ContactMessage,
   DashboardStats,
@@ -23,8 +26,8 @@ export const contentApi = {
   faqs: () => api.get<Faq[]>('/faqs').then((r) => r.data),
   contact: (payload: { name: string; email: string; company?: string; message: string }) =>
     api.post('/contact', payload).then((r) => r.data),
-  chat: (message: string) =>
-    api.post<ChatResponse>('/chat', { message }).then((r) => r.data),
+  chat: ({ message, history = [] }: ChatRequest) =>
+    api.post<ChatResponse>('/chat', { message, history }).then((r) => r.data),
   login: (payload: { email: string; password: string }) =>
     api.post<{ token: string; user: User }>('/auth/login', payload).then((r) => r.data),
 };
@@ -32,7 +35,16 @@ export const contentApi = {
 /** Authenticated admin CMS API. `path` is a resource name like "features" or "blogs". */
 export const adminApi = {
   stats: () => api.get<DashboardStats>('/admin/stats').then((r) => r.data),
+  aiStatus: () => api.get<AiStatus>('/admin/ai/status').then((r) => r.data),
   reindex: () => api.post<ReindexResponse>('/admin/reindex').then((r) => r.data),
+  generateBlogIdeas: (draft: { title: string; description: string; content: string }) =>
+    api.post<BlogIdeas>('/admin/ai/blog-ideas', draft).then((r) => r.data),
+  getBlogIdeas: (id: number) =>
+    api.get<{ ideas: BlogIdeas | null }>(`/admin/ai/blog/${id}`).then((r) => r.data.ideas),
+  generateSavedBlogIdeas: (id: number) =>
+    api.post<BlogIdeas>(`/admin/ai/blog/${id}`).then((r) => r.data),
+  saveBlogIdeas: (id: number, ideas: BlogIdeas) =>
+    api.patch<BlogIdeas>(`/admin/ai/blog/${id}`, ideas).then((r) => r.data),
   llmModels: () => api.get<LlmModelsResponse>('/admin/llm/models').then((r) => r.data),
   setLlmModel: (model: string) => api.post('/admin/llm/model', { model }).then((r) => r.data),
   list: <T>(path: string) => api.get<T[]>(`/admin/${path}`).then((r) => r.data),

@@ -18,6 +18,10 @@ export const llmController = {
     if (!parsed.success) {
       return next(new ApiError(400, parsed.error.errors[0]?.message ?? 'Invalid model'));
     }
+    const models = await listLlmModels();
+    if (!models.some((model) => model.id === parsed.data.model)) {
+      return next(new ApiError(400, 'Model is not in the available catalog'));
+    }
     await setLlmModel(parsed.data.model);
     res.json({ ok: true, current: parsed.data.model });
   }),

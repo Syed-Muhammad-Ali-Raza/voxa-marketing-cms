@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Bot, Check, FileText, HelpCircle, Inbox, Loader2, Puzzle, Quote, Receipt } from 'lucide-react';
-import { useLlmModels, useMessages, useReindexMutation, useSetLlmModel, useStats } from '../../hooks/useContent';
+import { useAiStatus, useLlmModels, useMessages, useReindexMutation, useSetLlmModel, useStats } from '../../hooks/useContent';
 import { Spinner } from '../../components/ui/Spinner';
-import { formatDate } from '../../lib/format';
+import { formatDate, formatDateTime } from '../../lib/format';
 import { apiErrorMessage } from '../../lib/api';
 
 const cards = [
@@ -22,6 +22,7 @@ const niceContext = (tokens: number) => {
 export function AdminDashboard() {
   const { data: stats, isLoading } = useStats();
   const { data: messages } = useMessages();
+  const { data: ai } = useAiStatus();
   const reindex = useReindexMutation();
   const { data: llm, isLoading: llmLoading } = useLlmModels();
   const saveModel = useSetLlmModel();
@@ -69,6 +70,20 @@ export function AdminDashboard() {
                   <p className="text-sm text-muted">
                     Choose the free LLM model for chat answers and keep the knowledge base in sync.
                   </p>
+                  <div className="mt-3 flex flex-wrap gap-2 font-mono text-[11px] text-muted">
+                    <span className="rounded border border-line bg-paper px-2 py-1">
+                      Index: {ai?.chunks ?? 0} chunks
+                    </span>
+                    <span className="rounded border border-line bg-paper px-2 py-1">
+                      Last sync: {ai?.lastIndexedAt ? formatDateTime(ai.lastIndexedAt) : 'Pending'}
+                    </span>
+                    <span className="rounded border border-line bg-paper px-2 py-1">
+                      RAG: {ai?.enabled === false ? 'Off' : 'On'}
+                    </span>
+                    <span className="rounded border border-line bg-paper px-2 py-1">
+                      LLM: {ai?.llmEnabled ? 'Configured' : 'Fallback'}
+                    </span>
+                  </div>
                   {!llm?.enabled && llm ? (
                     <p className="font-mono text-[11px] leading-relaxed text-navy">
                       No LLM API key configured. Answers are offline excerpts. Add{' '}
@@ -85,18 +100,23 @@ export function AdminDashboard() {
                   <select
                     value={currentModel}
                     disabled={saveModel.isPending || llmLoading}
-                    onChange={(e) => saveModel.mutate(e.target.value)}
+                    onChange={(e) => {
+                      saveModel.reset();
+                      saveModel.mutate(e.target.value);
+                    }}
                     className="max-w-64 rounded-lg border border-line-strong bg-paper px-3 py-2 font-mono text-xs text-deep outline-none transition-colors focus:border-navy focus:ring-2 focus:ring-navy/15 disabled:opacity-60"
                   >
                     {llmLoading && <option value="">Loading models…</option>}
                     {!llmLoading && currentNotListed && (
                       <option value={currentModel}>{currentModel} (current)</option>
                     )}
-                    {(llm?.models ?? []).map((model) => (
-                      <option key={model.id} value={model.id}>
-                        {model.name} · {niceContext(model.context)}
-                      </option>
-                    ))}
+                    {(llm?.models ?? [])
+                      .filter((model, index, all) => all.findIndex((m) => m.id === model.id) === index)
+                      .map((model) => (
+                        <option key={model.id} value={model.id}>
+                          {model.name} · {niceContext(model.context)}
+                        </option>
+                      ))}
                   </select>
                 </label>
 

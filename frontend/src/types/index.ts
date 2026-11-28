@@ -54,6 +54,13 @@ export interface Faq {
   order: number;
 }
 
+export interface ContactAnalysis {
+  intent: 'sales' | 'support' | 'general';
+  urgency: 'low' | 'medium' | 'high';
+  suggestedReply: string;
+  source: 'generated' | 'rules';
+}
+
 export interface ContactMessage {
   id: number;
   name: string;
@@ -62,6 +69,34 @@ export interface ContactMessage {
   message: string;
   read: boolean;
   createdAt: string;
+  analysis?: ContactAnalysis;
+}
+
+export interface BlogIdeas {
+  description: string;
+  slug: string;
+  slugs: string[];
+  tags: string[];
+  summary: string;
+  source: 'generated' | 'rules';
+}
+
+export interface AiStatus {
+  enabled: boolean;
+  llmEnabled: boolean;
+  model: string;
+  chunks: number;
+  lastIndexedAt: string | null;
+}
+
+export interface ChatTurn {
+  role: 'user' | 'assistant';
+  content: string;
+}
+
+export interface ChatRequest {
+  message: string;
+  history?: ChatTurn[];
 }
 
 export interface ChatSource {

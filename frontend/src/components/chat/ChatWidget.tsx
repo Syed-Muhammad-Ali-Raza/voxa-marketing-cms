@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Bot, CornerDownLeft, MessageSquare, Send, X } from 'lucide-react';
 import { useChatMutation } from '../../hooks/useContent';
@@ -9,6 +10,7 @@ import type { ChatResponse } from '../../types';
 const suggestions = ['What does Voxa do?', 'How much does Voxa cost?', 'Does Voxa handle support calls?'];
 
 interface Message {
+  id: number;
   role: 'user' | 'assistant';
   content: string;
   error?: boolean;
@@ -18,15 +20,20 @@ interface Message {
 function SourceLinks({ sources }: { sources?: ChatResponse['sources'] }) {
   if (!sources || sources.length === 0) return null;
   return (
-    <div className="mt-2 flex flex-wrap gap-1.5">
-      {sources.slice(0, 3).map((source) => (
-        <span
-          key={`${source.url}-${source.title}`}
-          className="rounded-md border border-line bg-paper px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide text-muted"
-        >
-          {source.title}
-        </span>
-      ))}
+    <div className="mt-2 border-t border-line pt-2">
+      <p className="font-mono text-[10px] uppercase tracking-wide text-muted">Sources</p>
+      <div className="mt-1 flex flex-wrap gap-1.5">
+        {sources.slice(0, 3).map((source, index) => (
+          <Link
+            key={`${index}-${source.url}-${source.title}`}
+            to={source.url}
+            className="inline-flex max-w-full items-center gap-1.5 rounded-md border border-line bg-paper px-2 py-1 text-[10px] text-deep transition-colors hover:border-navy hover:text-navy"
+          >
+            <span className="truncate font-semibold">{source.title}</span>
+            <span className="font-mono uppercase tracking-wide text-muted">{source.source}</span>
+          </Link>
+        ))}
+      </div>
     </div>
   );
 }
@@ -36,6 +43,8 @@ export function ChatWidget() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const scrollRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const nextMessageId = useRef(0);
   const chat = useChatMutation();
   const reduceMotion = useReducedMotion();
 
@@ -43,24 +52,53 @@ export function ChatWidget() {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' });
   }, [messages, open]);
 
+  useEffect(() => {
+    if (!open) return;
+    inputRef.current?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [open]);
+
   const ask = (text: string) => {
     const trimmed = text.trim();
     if (!trimmed || chat.isPending) return;
+    const history = messages
+      .filter((message) => !message.error)
+      .slice(-6)
+      .map(({ role, content }) => ({ role, content: content.trim().slice(0, 2000) }))
+      .filter((turn) => turn.content.length > 0);
+
+    const userId = nextMessageId.current++;
     setInput('');
-    setMessages((prev) => [...prev, { role: 'user', content: trimmed }]);
-    chat.mutate(trimmed, {
-      onSuccess: (result) =>
-        setMessages((prev) => [...prev, { role: 'assistant', content: result.answer, sources: result.sources }]),
-      onError: (error) =>
-        setMessages((prev) => [
-          ...prev,
-          {
-            role: 'assistant',
-            content: apiErrorMessage(error, "I couldn't answer that right now. Try again shortly."),
-            error: true,
-          },
-        ]),
-    });
+    setMessages((prev) => [...prev, { id: userId, role: 'user', content: trimmed }]);
+    chat.mutate(
+      { message: trimmed, history },
+      {
+        onSuccess: (result) =>
+          setMessages((prev) => [
+            ...prev,
+            {
+              id: nextMessageId.current++,
+              role: 'assistant',
+              content: result.answer,
+              sources: result.sources,
+            },
+          ]),
+        onError: (error) =>
+          setMessages((prev) => [
+            ...prev,
+            {
+              id: nextMessageId.current++,
+              role: 'assistant',
+              content: apiErrorMessage(error, "I couldn't answer that right now. Try again shortly."),
+              error: true,
+            },
+          ]),
+      },
+    );
   };
 
   const panelMotion = reduceMotion
@@ -78,6 +116,8 @@ export function ChatWidget() {
         {open && (
           <motion.div
             {...panelMotion}
+            role="dialog"
+            aria-label="Voxa assistant"
             className="fixed bottom-24 right-4 z-50 flex h-[480px] w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-xl border border-line-strong bg-paper sm:right-6"
           >
             <div className="flex items-center gap-3 border-b border-line px-4 py-3">
@@ -98,7 +138,7 @@ export function ChatWidget() {
               </button>
             </div>
 
-            <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
+            <div ref={scrollRef} aria-live="polite" className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
               {messages.length === 0 && (
                 <div className="space-y-4">
                   <div className="card-muted px-4 py-3 text-sm leading-relaxed text-deep">
@@ -110,7 +150,8 @@ export function ChatWidget() {
                         key={suggestion}
                         type="button"
                         onClick={() => ask(suggestion)}
-                        className="flex items-center gap-2 rounded-lg border border-line bg-paper px-3 py-2 text-left text-xs text-muted transition-colors hover:border-navy hover:text-deep"
+                        disabled={chat.isPending}
+                        className="flex items-center gap-2 rounded-lg border border-line bg-paper px-3 py-2 text-left text-xs text-muted transition-colors hover:border-navy hover:text-deep disabled:opacity-50"
                       >
                         <Bot size={13} className="shrink-0 text-navy" />
                         {suggestion}
@@ -120,9 +161,9 @@ export function ChatWidget() {
                 </div>
               )}
 
-              {messages.map((message, index) => (
+              {messages.map((message) => (
                 <div
-                  key={index}
+                  key={message.id}
                   className={cn(
                     'max-w-[85%] rounded-lg px-3.5 py-2.5 text-sm leading-relaxed',
                     message.role === 'user'
@@ -161,6 +202,7 @@ export function ChatWidget() {
             >
               <div className="flex items-center gap-2 rounded-lg border border-line-strong bg-mist/30 px-3 py-2">
                 <input
+                  ref={inputRef}
                   value={input}
                   onChange={(event) => setInput(event.target.value)}
                   placeholder="Ask a question…"

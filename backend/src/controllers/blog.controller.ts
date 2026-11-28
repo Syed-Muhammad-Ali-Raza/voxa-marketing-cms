@@ -1,10 +1,19 @@
 import { Blog } from '@prisma/client';
 import { ApiError, asyncHandler } from '../middleware/error';
 import { prisma } from '../lib/prisma';
+import { aiStore } from '../services/ai.service';
+import { syncResource } from '../services/rag.service';
 import { slugify } from '../validators/blog.validator';
 
 const asString = (v: unknown) => (typeof v === 'string' ? v.trim() : '');
 const asNullableImage = (v: unknown) => (typeof v === 'string' && v.trim() ? v.trim() : null);
+const syncBlog = async (id: number) => {
+  try {
+    await syncResource('blog', id);
+  } catch (error) {
+    console.error(`RAG sync failed for blog #${id}:`, error);
+  }
+};
 
 export const blogController = {
   listPublished: asyncHandler(async (_req, res) => {
@@ -51,6 +60,7 @@ export const blogController = {
         published: published ?? false,
       },
     });
+    await syncBlog(blog.id);
     res.status(201).json(blog);
   }),
 
@@ -73,11 +83,15 @@ export const blogController = {
     }
 
     const blog = await prisma.blog.update({ where: { id }, data });
+    await syncBlog(id);
     res.json(blog);
   }),
 
   remove: asyncHandler(async (req, res) => {
-    await prisma.blog.delete({ where: { id: Number(req.params.id) } });
+    const id = Number(req.params.id);
+    await prisma.blog.delete({ where: { id } });
+    void aiStore.deleteBlogIdeas(id).catch((error) => console.error(`AI cleanup failed for blog #${id}:`, error));
+    await syncBlog(id);
     res.status(204).end();
   }),
 };
