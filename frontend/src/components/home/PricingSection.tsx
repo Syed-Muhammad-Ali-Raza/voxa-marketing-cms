@@ -62,8 +62,8 @@ export function PricingSection() {
     <Section
       id="pricing"
       eyebrow="Pricing"
-      title="Simple pricing that scales with you"
-      subtitle="Start free, upgrade when your voice volume grows. Every plan includes the same core agent platform."
+      title="Pricing that follows your call volume"
+      subtitle="Start with the plan that fits today. Move up when your agent starts taking more calls. The same core platform comes with every plan."
       className="bg-mist/40"
     >
       {isLoading ? (

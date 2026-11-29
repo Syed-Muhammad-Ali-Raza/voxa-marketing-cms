@@ -12,8 +12,8 @@ export function Faq() {
     <>
       <PageHeader
         eyebrow="FAQ"
-        title="Answers, before you even ask"
-        subtitle="Can't find what you're looking for? Reach out, and a real person answers."
+        title="Straight answers, no phone menu"
+        subtitle="Pricing, setup, handoff, security. If something is still unclear, ask the assistant or send us a note."
       />
       <Section className="bg-mist/40">
         {isLoading ? <Spinner /> : <FaqAccordion items={data ?? []} />}

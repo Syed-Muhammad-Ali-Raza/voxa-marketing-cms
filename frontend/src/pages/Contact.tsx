@@ -29,17 +29,16 @@ export function Contact() {
     <>
       <PageHeader
         eyebrow="Contact"
-        title="Let's get your agent live"
-        subtitle="Tell us about your business and we'll show you exactly what Voxa can automate for you."
+        title="Tell us what your phone is doing today"
+        subtitle="We will show you what Voxa could take off your team's plate. No long sales script, and no need to know how voice AI works."
       />
 
       <section className="py-20">
         <Container className="grid gap-12 lg:grid-cols-2">
           <div>
-            <h2 className="display text-2xl">Talk to a human (ironically)</h2>
+            <h2 className="display text-2xl">Talk to a person on our team</h2>
             <p className="mt-3 leading-relaxed text-muted">
-              Our team replies within one business day. Prefer to move fast? Start your free trial and
-              confident an agent in the meantime.
+              We reply within one business day. If you would rather see it for yourself, start a free trial and set up an agent while you wait.
             </p>
 
             <div className="mt-10 space-y-6 border-t border-line pt-8">
@@ -70,9 +69,9 @@ export function Contact() {
                 <span className="mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-deep text-paper">
                   <CheckCircle2 size={28} />
                 </span>
-                <h3 className="display text-xl">Message sent!</h3>
+                <h3 className="display text-xl">Message sent</h3>
                 <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted">
-                  Thanks for reaching out. We'll get back to you within one business day.
+                  Thanks for reaching out. Someone from our team will get back to you within one business day.
                 </p>
               </div>
             ) : (
@@ -82,14 +81,14 @@ export function Contact() {
                   <TextField label="Email" type="email" required placeholder="jane@company.com" value={form.email} onChange={update('email')} />
                 </div>
                 <TextField label="Company (optional)" placeholder="Acme Inc." value={form.company} onChange={update('company')} />
-                <TextArea label="How can Voxa help?" required rows={5} placeholder="We get ~40 calls a day and miss half of them…" value={form.message} onChange={update('message')} />
+                <TextArea label="How can Voxa help?" required rows={5} placeholder="We get about 40 calls a day and miss half of them." value={form.message} onChange={update('message')} />
 
                 {contact.isError && (
                   <p className="text-sm text-danger">{apiErrorMessage(contact.error)}</p>
                 )}
 
                 <Button type="submit" size="lg" className="w-full" disabled={contact.isPending}>
-                  {contact.isPending ? 'Sending…' : 'Send message'}
+                  {contact.isPending ? 'Sending' : 'Send message'}
                 </Button>
               </form>
             )}

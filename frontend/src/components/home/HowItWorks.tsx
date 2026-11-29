@@ -5,18 +5,18 @@ import { Reveal } from '../ui/Reveal';
 const steps = [
   {
     icon: Workflow,
-    title: 'Build your agent',
-    description: 'Describe your business in plain English. Voxa generates the agent, its knowledge base and its conversation flow for you.',
+    title: 'Tell us about your business',
+    description: 'Answer a few questions about your customers and the calls you want handled. Voxa builds the first version of the agent and its knowledge base.',
   },
   {
     icon: Bot,
-    title: 'Train it on your business',
-    description: 'Upload FAQs, connect your calendar and CRM, and define handoff rules. Fine-tune the tone until it sounds exactly like you.',
+    title: 'Make it sound like you',
+    description: 'Add your FAQs, opening hours, calendar and CRM fields. Adjust the greeting and pace until the agent feels right for your team.',
   },
   {
     icon: Handshake,
-    title: 'Go live in minutes',
-    description: 'Get a phone number, embed a web widget or add a WhatsApp channel. Your agent starts taking calls immediately.',
+    title: 'Put it on the phone',
+    description: 'Connect a number, add the web widget or switch on WhatsApp. Watch the first calls in the dashboard and step in whenever you want.',
   },
 ];
 
@@ -24,8 +24,8 @@ export function HowItWorks() {
   return (
     <Section
       eyebrow="How it works"
-      title="Live in three steps"
-      subtitle="No engineers, no months of implementation. Most customers are handling real calls the same day they sign up."
+      title="From signup to real calls in three steps"
+      subtitle="No implementation project and no engineering ticket. You bring the business details. Voxa turns them into an agent your team can shape."
       className="bg-mist/40"
     >
       <div className="grid gap-8 border-t border-line pt-10 md:grid-cols-3 md:gap-0">

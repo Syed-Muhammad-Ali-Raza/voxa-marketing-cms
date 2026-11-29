@@ -3,15 +3,22 @@ import { PricingSection } from '../components/home/PricingSection';
 import { CtaBanner } from '../components/home/CtaBanner';
 import { Section } from '../components/ui/Section';
 
-const included = ['Official LLM integrations', 'Web + WhatsApp channels', 'Call analytics dashboard', 'Human handoff', 'Compliance-ready recording', 'REST API access'];
+const included = [
+  'Official LLM integrations',
+  'Phone, web and WhatsApp channels',
+  'Call, sentiment and conversion reports',
+  'Human handoff with full context',
+  'Call recording controls',
+  'REST API and webhooks',
+];
 
 export function Pricing() {
   return (
     <>
       <PageHeader
         eyebrow="Pricing"
-        title="Pay for calls, not complexity"
-        subtitle="Every plan includes the full platform. Your volume determines the price. Nothing is locked behind 'Enterprise'."
+        title="Simple plans, based on the calls you actually take"
+        subtitle="Every plan includes the full platform. Start small, move up when your call volume grows, and keep the same setup."
       />
       <PricingSection />
       <Section eyebrow="Included" title="On every plan" className="bg-mist/40">

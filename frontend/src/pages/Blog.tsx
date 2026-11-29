@@ -48,8 +48,8 @@ export function Blog() {
     <>
       <PageHeader
         eyebrow="Blog"
-        title="Insights from the voice AI frontier"
-        subtitle="Practical guides and honest analysis on AI voice, customer experience and automation."
+        title="Notes from the team building voice agents"
+        subtitle="What we learn from real calls, written for the people who have to answer them."
       />
       <Section>
         {isLoading ? (

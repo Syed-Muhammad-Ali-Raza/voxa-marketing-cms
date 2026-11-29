@@ -8,8 +8,8 @@ export function Solutions() {
     <>
       <PageHeader
         eyebrow="Solutions"
-        title="Deploy voice AI where it matters most"
-        subtitle="One platform, four proven patterns. Pick the workflow you want to automate and let Voxa handle the calls."
+        title="Put voice AI to work where calls pile up"
+        subtitle="Start with one repeatable workflow. Once it is working, add another. Voxa keeps the same voice and the same handoff rules across all of them."
       />
       <UseCases />
       <div className="border-t border-line" aria-hidden="true" />

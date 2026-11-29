@@ -30,8 +30,8 @@ export function FeatureGrid() {
     <Section
       id="features"
       eyebrow="Features"
-      title="Everything your phone should have handled already"
-      subtitle="Voxa combines the latest LLMs with a battle-tested telephony layer, so your AI agent sounds natural and gets things done."
+      title="The small things that make a call feel easy"
+      subtitle="Clear answers, a useful next step, and a smooth handoff when a person needs to step in."
     >
       {isLoading ? (
         <Spinner />

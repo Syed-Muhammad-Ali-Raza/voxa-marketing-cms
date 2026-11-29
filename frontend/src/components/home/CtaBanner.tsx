@@ -13,11 +13,10 @@ export function CtaBanner() {
               <PhoneCall size={24} />
             </span>
             <h2 className="display text-3xl text-paper sm:text-4xl">
-              Ready to never miss a call again?
+              Ready for the phone to stop interrupting your team?
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-paper/70">
-              Join 3,000+ businesses already scaling their conversations with Voxa.
-              Your first agent can be live within an hour.
+              Tell us how many calls you miss in a day. We will show you which ones Voxa could handle, and where a person should still step in.
             </p>
             <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Button to="/contact" size="lg">

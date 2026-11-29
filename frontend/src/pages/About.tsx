@@ -8,28 +8,28 @@ const values = [
   {
     icon: Rocket,
     title: 'Ship fast',
-    description: 'We believe great products ship in days, not years. Every feature at Voxa should be live within a sprint.',
+    description: 'A useful change should not wait two quarters. We would rather put it in front of customers this week than debate it for a month.',
   },
   {
     icon: HeartHandshake,
     title: 'Humans first',
-    description: 'Automation isn\u2019t about replacing people. It\u2019s about freeing them for the moments that matter.',
+    description: 'The best calls still need people. We automate the repeat work so your team has time for the conversations that build trust.',
   },
   {
     icon: ShieldCheck,
-    title: 'Radical trust',
-    description: 'Your data is yours. We guard customer conversations like our own and are audited to prove it.',
+    title: 'Take trust seriously',
+    description: 'Call recordings and transcripts are sensitive. We limit access, keep clear audit trails, and treat every conversation like our own.',
   },
   {
     icon: Globe2,
-    title: 'Every language',
-    description: 'Great service has no borders. We build agents that speak the way your customers do.',
+    title: 'Meet callers where they are',
+    description: 'Customers do not all speak the same language. Your agent should sound at home in the language they choose.',
   },
 ];
 
 const stats = [
   { value: '3,000+', label: 'Active businesses' },
-  { value: '12M+', label: 'Calls handled' },
+  { value: '12M+', label: 'Calls answered' },
   { value: '96%', label: 'Customer satisfaction' },
   { value: '40', label: 'Countries served' },
 ];
@@ -39,20 +39,18 @@ export function About() {
     <>
       <PageHeader
         eyebrow="About"
-        title="The phone is the last great customer experience. We're fixing it."
-        subtitle="Voxa was founded in 2024 by a team of voice, ML and call-center refugees who were tired of bad phone menus."
+        title="The phone should not be the worst part of your day"
+        subtitle="Voxa started in 2024 with a small team who had spent too long listening to hold music and watching good calls go unanswered."
       />
 
-      <Section eyebrow="Why we exist" title="Missed calls are lost revenue, everywhere">
+      <Section eyebrow="Why we exist" title="Missed calls cost more than a voicemail">
         <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
           <Reveal>
             <p className="text-lg leading-relaxed text-muted">
-              Every business that relies on the phone loses customers daily to voicemail, hold music, and
-              confusing IVR trees. Meanwhile the technology to talk to machines naturally has arrived.
+              Every business that lives on the phone knows the feeling. The line rings while the team is in a meeting, a caller gets voicemail, and the lead is gone by morning.
             </p>
             <p className="mt-4 text-lg leading-relaxed text-muted">
-              We built Voxa so any business, from two people to two thousand, can deploy an agent that answers
-              like the best person on their team, every single time.
+              We built Voxa to catch those moments. It answers clearly, handles the simple work, and brings your team in only when a person is the right choice.
             </p>
           </Reveal>
           <Reveal delay={0.1}>
@@ -70,7 +68,7 @@ export function About() {
         </div>
       </Section>
 
-      <Section eyebrow="Values" title="What we stand for" className="bg-mist/40">
+      <Section eyebrow="Values" title="How we make decisions" className="bg-mist/40">
         <div className="grid gap-6 sm:grid-cols-2">
           {values.map((v, index) => (
             <Reveal key={v.title} delay={index * 0.07}>

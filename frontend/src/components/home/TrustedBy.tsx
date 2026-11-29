@@ -7,7 +7,7 @@ export function TrustedBy() {
     <section className="border-y border-line bg-paper">
       <Container className="flex flex-col gap-6 py-8 lg:flex-row lg:items-center lg:gap-10">
         <p className="eyebrow shrink-0 lg:max-w-[220px]">
-          Trusted by 3,000+ businesses in 40 countries
+          Teams in 40 countries pick up more calls with Voxa
         </p>
         <div className="grid flex-1 grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-3 lg:grid-cols-6">
           {companies.map((name) => (

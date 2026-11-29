@@ -17,7 +17,7 @@ function TestimonialCard({ testimonial, index }: { testimonial: Testimonial; ind
           <Star key={i} size={14} className="fill-navy text-navy" />
         ))}
       </div>
-      <p className="flex-1 font-display text-lg leading-relaxed text-deep">“{testimonial.quote}”</p>
+      <p className="flex-1 font-display text-lg leading-relaxed text-deep">{testimonial.quote}</p>
       <div className="mt-8 flex items-center gap-3 border-t border-line pt-5">
         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line bg-mist/40 font-mono text-xs font-semibold text-navy">
           {testimonial.name.charAt(0)}
@@ -39,7 +39,8 @@ export function TestimonialsSection() {
   return (
     <Section
       eyebrow="Testimonials"
-      title="Loved by teams who answer too many calls"
+      title="What teams say after the first month"
+      subtitle="Not launch-day praise either. These are the notes we get once the agent has handled real callers."
       className="bg-paper"
     >
       {isLoading ? (

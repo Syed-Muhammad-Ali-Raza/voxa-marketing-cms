@@ -9,8 +9,8 @@ export function FaqSection() {
   return (
     <Section
       eyebrow="FAQ"
-      title="Frequently asked questions"
-      subtitle="Everything you need to know about deploying voice agents with Voxa."
+      title="Questions people ask before they try Voxa"
+      subtitle="Here is the short version. If yours is not here, the assistant can answer from our help content, or a person can step in."
     >
       {isLoading ? <Spinner /> : <FaqAccordion items={data ?? []} />}
     </Section>

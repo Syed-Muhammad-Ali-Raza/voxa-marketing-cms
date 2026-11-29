@@ -7,25 +7,25 @@ const cases = [
   {
     icon: ShoppingBag,
     title: 'E-commerce',
-    description: 'Track orders, process returns and recover abandoned carts before the caller hangs up.',
+    description: 'Answer "where is my order?", process returns, and follow up on carts while the shopper is still on the line.',
     tag: 'Retail & D2C',
   },
   {
     icon: CalendarCheck,
     title: 'Appointments',
-    description: 'Booking, rescheduling and reminders for clinics, salons and service businesses.',
+    description: 'Book, move and confirm visits for clinics, salons and service teams without putting callers through a menu.',
     tag: 'Healthcare & Services',
   },
   {
     icon: LifeBuoy,
     title: 'Customer support',
-    description: 'Deflect routine tickets with instant answers while escalating what really matters.',
+    description: 'Handle the repeat questions first, then pass the tricky ones to a person with the full conversation attached.',
     tag: 'Support teams',
   },
   {
     icon: HeartPulse,
     title: 'Patient intake',
-    description: 'Capture triage information and schedule follow-ups with zero hold time.',
+    description: 'Collect the basics before the call reaches your team, confirm the next appointment and keep the line moving.',
     tag: 'Clinical operations',
   },
 ];
@@ -34,8 +34,8 @@ export function UseCases() {
   return (
     <Section
       eyebrow="Use cases"
-      title="Built for real businesses"
-      subtitle="Whatever your industry, if your phone rings, Voxa makes it work harder."
+      title="Where teams put Voxa to work"
+      subtitle="Start with the calls that eat up the day: order questions, bookings, routine support and intake."
       className="bg-paper"
     >
       <div className="grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2">

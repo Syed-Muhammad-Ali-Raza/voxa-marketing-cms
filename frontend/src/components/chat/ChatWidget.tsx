@@ -7,7 +7,7 @@ import { apiErrorMessage } from '../../lib/api';
 import { cn } from '../../lib/cn';
 import type { ChatResponse } from '../../types';
 
-const suggestions = ['What does Voxa do?', 'How much does Voxa cost?', 'Does Voxa handle support calls?'];
+const suggestions = ['What does Voxa cost?', 'How fast can we go live?', 'Can it hand off to a person?'];
 
 interface Message {
   id: number;
@@ -126,7 +126,7 @@ export function ChatWidget() {
               </span>
               <div className="flex-1">
                 <p className="text-sm font-semibold text-deep">Voxa Assistant</p>
-                <p className="font-mono text-[10px] uppercase tracking-wide text-muted">Docs &amp; FAQs</p>
+                <p className="font-mono text-[10px] uppercase tracking-wide text-muted">Pricing &amp; setup</p>
               </div>
               <button
                 type="button"
@@ -142,7 +142,7 @@ export function ChatWidget() {
               {messages.length === 0 && (
                 <div className="space-y-4">
                   <div className="card-muted px-4 py-3 text-sm leading-relaxed text-deep">
-                    Hi! Ask me anything about Voxa: pricing, features, or how it handles calls.
+                    Hi there. Ask me about pricing, setup, handoff, or how Voxa handles a real call.
                   </div>
                   <div className="flex flex-col gap-2">
                     {suggestions.map((suggestion) => (

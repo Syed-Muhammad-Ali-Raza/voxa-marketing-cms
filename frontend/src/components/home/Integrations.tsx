@@ -20,8 +20,8 @@ export function Integrations() {
   return (
     <Section
       eyebrow="Integrations"
-      title="Plays nicely with your stack"
-      subtitle="Native integrations and a REST API mean Voxa fits into the tools you already use."
+      title="Works with the tools you already use"
+      subtitle="Connect your calendar, CRM and helpdesk, or use the API when your stack has its own shape."
       className="bg-paper"
     >
       <Reveal>
