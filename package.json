@@ -1,0 +1,9 @@
+{
+  "name": "voxa-neon-config",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Neon Functions configuration for the Voxa API",
+  "devDependencies": {
+    "@neon/config": "^1.14.8"
+  }
+}

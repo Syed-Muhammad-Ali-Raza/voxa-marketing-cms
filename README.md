@@ -16,7 +16,7 @@ The project is designed to demonstrate clean architecture, typed end-to-end deve
 - [API overview](#api-overview)
 - [Scripts](#scripts)
 - [Deployment](#deployment)
-- [Railway deployment](#railway-deployment)
+- [Free deployment](#free-deployment)
 - [AI automation](#ai-automation)
 - [Security](#security)
 - [Contributing](#contributing)
@@ -28,23 +28,23 @@ The project is designed to demonstrate clean architecture, typed end-to-end deve
 |-------|-------|
 | Frontend | React 19, Vite 8, TypeScript, React Router 7, Tailwind CSS v4, React Query, Zustand, Framer Motion, Axios, Lucide |
 | Backend | Node.js, Express 5, TypeScript, Prisma ORM, PostgreSQL, JWT, bcrypt, Zod |
-| Infrastructure | Docker Compose for local PostgreSQL, Railway config for hosted API |
+| Infrastructure | Docker Compose for local PostgreSQL, GitHub Pages, Neon Postgres, and Neon Functions |
 
 ## Architecture
 
 ```text
 React + Vite (marketing UI and admin UI)
   |
-  | Axios via Vite /api proxy
+  | Axios via Vite /api proxy locally, absolute API URL on Pages
   v
-Express.js (REST API with JWT/RBAC)
+Neon Function voxa (fetch adapter wrapping the Express API)
   |
   | Prisma ORM
   v
-PostgreSQL
+Neon PostgreSQL
 ```
 
-The frontend consumes public content endpoints for marketing pages and protected admin endpoints for CMS operations. Authentication uses a JWT stored in the client, and all mutation routes validate input with Zod.
+The frontend consumes public content endpoints for marketing pages and protected admin endpoints for CMS operations. Authentication uses a JWT stored in the client, and all mutation routes validate input with Zod. In production the API runs as a Neon Function next to the database, with no separate paid server.
 
 ## Screenshots
 
@@ -74,8 +74,10 @@ The dashboard shows indexed chunks, last sync time, RAG and LLM status, and the 
 |   |-- prisma/
 |   |   |-- schema.prisma
 |   |   `-- seed.ts
-|   |-- railway.json
+|   |-- scripts/
+|   |   `-- build-function.js
 |   `-- src/
+|       |-- function.ts
 |       |-- config/
 |       |-- lib/
 |       |-- middleware/
@@ -95,9 +97,11 @@ The dashboard shows indexed chunks, last sync time, RAG and LLM status, and the 
 |       `-- routes/
 |
 |-- docs/
-|   |-- railway.md
+|   |-- FREE_DEPLOYMENT.md
 |   `-- screenshots/
 |-- docker-compose.yml
+|-- neon.ts
+|-- package.json
 |-- LICENSE
 |-- SECURITY.md
 |-- CONTRIBUTING.md
@@ -109,6 +113,7 @@ The dashboard shows indexed chunks, last sync time, RAG and LLM status, and the 
 - Node.js 20 or newer, tested on Node 24
 - Docker, or a local PostgreSQL instance
 - npm
+- Neon CLI for deployment
 
 ## Quick start
 
@@ -154,8 +159,11 @@ JWT_SECRET="a-long-random-string"
 JWT_EXPIRES_IN="7d"
 CLIENT_URL="http://localhost:5173"
 PORT=5000
+RAG_ENABLED=true
+EMBEDDING_PROVIDER=minilm
 RAG_TOP_K=4
 RAG_MIN_SCORE=0.22
+LLM_PROVIDER=none
 ```
 
 `JWT_SECRET` is required and should be at least 32 characters in production. Generate one with:
@@ -171,6 +179,8 @@ VITE_API_URL=/api
 ```
 
 Both `.env` files are git-ignored. Only the `.env.example` files are tracked.
+
+The deployed Function pins `EMBEDDING_PROVIDER=hash` to keep the archive small. Local development can use `minilm`. Keep the provider stable after indexing, or call `POST /api/admin/reindex` after changing it.
 
 ## API overview
 
@@ -223,11 +233,20 @@ Valid resource names are `blogs`, `features`, `pricing`, `testimonials`, and `fa
 
 ## Scripts
 
+Root:
+
+```text
+npm install                             Install Neon config dependencies
+npm --prefix backend install            Install API dependencies
+npm --prefix backend run build:function Build the Neon Function archive
+```
+
 Backend:
 
 ```text
 npm run dev          Start the API in watch mode
 npm run build        Compile TypeScript
+npm run build:function Build the Neon Function archive
 npm start            Run the compiled API
 npm run typecheck    Type-check without building
 npm run prisma:push  Apply the Prisma schema
@@ -249,27 +268,27 @@ The frontend is published to GitHub Pages at:
 
 https://syed-muhammad-ali-raza.github.io/voxa-marketing-cms/
 
-GitHub Pages serves the static React bundle only. For dynamic content, admin data, and chat answers to work in production, build the frontend with `GITHUB_PAGES=1` and a reachable backend URL:
+GitHub Pages serves the static React bundle only. The API runs as a Neon Function named `voxa`. Get its invocation URL with `neon functions get voxa`, then build the frontend with `GITHUB_PAGES=1` and that URL plus `/api`:
 
 ```bash
-GITHUB_PAGES=1 VITE_API_URL=https://your-api.example.com/api npm run build
+GITHUB_PAGES=1 VITE_API_URL=https://your-function-url/api npm run build
 ```
 
 On Windows PowerShell, set the variables first:
 
 ```powershell
 $env:GITHUB_PAGES = '1'
-$env:VITE_API_URL = 'https://your-api.example.com/api'
+$env:VITE_API_URL = 'https://your-function-url/api'
 npm run build
 ```
 
-## Railway deployment
+## Free deployment
 
-The backend includes `backend/railway.json` for Railway. Set the Node service root directory to `backend`, add a Railway PostgreSQL database, and follow [docs/RAILWAY.md](docs/RAILWAY.md) for environment variables, seeding, and the Pages rebuild.
+The active production stack uses only free services: GitHub Pages for the frontend, a Neon Function for the Express API, and Neon Postgres for data. The root `neon.ts` declares the Function, and `backend/scripts/build-function.js` stages its bundle. See [docs/FREE_DEPLOYMENT.md](docs/FREE_DEPLOYMENT.md) for the database setup, secrets, deploy command, and Pages rebuild.
 
 ## AI automation
 
-The site assistant uses local MiniLM embeddings stored in PostgreSQL. It combines semantic similarity with keyword matching, limits repeated chunks from one source, and applies a minimum relevance score. Chat answers include the last few turns so follow-up questions work naturally. Sources are clickable links back to the relevant marketing page.
+The site assistant uses deterministic hash embeddings in the deployed Function and optional MiniLM embeddings in local development. Chunks are stored in PostgreSQL. Retrieval combines vector similarity with keyword matching, limits repeated chunks from one source, and applies a minimum relevance score. Chat answers include the last few turns so follow-up questions work naturally. Sources are clickable links back to the relevant marketing page.
 
 CMS edits automatically refresh only the affected index chunks. Blogs, features, pricing plans, and FAQs stay in sync without a manual reindex. The dashboard shows the indexed chunk count, last sync time, RAG status, LLM status, and model, with Reindex kept as a recovery action.
 

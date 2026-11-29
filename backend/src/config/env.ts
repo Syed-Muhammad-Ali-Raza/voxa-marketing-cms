@@ -14,8 +14,16 @@ const readInt = (value: string | undefined, fallback: number, min: number) => {
 };
 
 export type LlmProvider = 'none' | 'openai' | 'openrouter' | 'custom';
+export type EmbeddingProvider = 'minilm' | 'hash';
 
 const VALID_LLM_PROVIDERS: LlmProvider[] = ['none', 'openai', 'openrouter', 'custom'];
+const VALID_EMBEDDING_PROVIDERS: EmbeddingProvider[] = ['minilm', 'hash'];
+const configuredEmbeddingProvider = (process.env.EMBEDDING_PROVIDER ?? '').trim().toLowerCase();
+const embeddingProvider: EmbeddingProvider = VALID_EMBEDDING_PROVIDERS.includes(
+  configuredEmbeddingProvider as EmbeddingProvider,
+)
+  ? (configuredEmbeddingProvider as EmbeddingProvider)
+  : 'minilm';
 
 const configuredProvider = (process.env.LLM_PROVIDER ?? '').trim().toLowerCase();
 const legacyKey = process.env.OPENROUTER_API_KEY ?? process.env.OPENAI_API_KEY ?? '';
@@ -51,6 +59,7 @@ export const env = {
   ragEnabled: (process.env.RAG_ENABLED ?? 'true').toLowerCase() === 'true',
   ragTopK: readInt(process.env.RAG_TOP_K, 4, 1),
   ragMinScore: Math.max(0, readNumber(process.env.RAG_MIN_SCORE, 0.22)),
+  embeddingProvider,
   llmProvider,
   // Graceful backward-compat: also accept OPENROUTER_API_KEY / OPENAI_API_KEY.
   llmApiKey: process.env.LLM_API_KEY ?? legacyKey,
@@ -68,6 +77,14 @@ export function validateEnv(): void {
 
   if (!env.databaseUrl) warnings.push('DATABASE_URL is missing. Set it in backend/.env');
 
+  if (
+    configuredEmbeddingProvider &&
+    !VALID_EMBEDDING_PROVIDERS.includes(configuredEmbeddingProvider as EmbeddingProvider)
+  ) {
+    warnings.push(
+      `EMBEDDING_PROVIDER=${configuredEmbeddingProvider} is invalid. Using local MiniLM embeddings.`,
+    );
+  }
   if (configuredProvider && !VALID_LLM_PROVIDERS.includes(configuredProvider as LlmProvider)) {
     warnings.push(`LLM_PROVIDER=${configuredProvider} is invalid. Using offline retrieval.`);
   }
