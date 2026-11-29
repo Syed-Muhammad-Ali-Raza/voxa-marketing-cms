@@ -2,6 +2,7 @@ import { PageHeader } from '../components/marketing/PageHeader';
 import { FeatureGrid } from '../components/home/FeatureGrid';
 import { CtaBanner } from '../components/home/CtaBanner';
 import { Section } from '../components/ui/Section';
+import { useSeo } from '../hooks/useSeo';
 
 const comparison = [
   { capability: 'Picks up on the first ring', human: 'During office hours', voxa: 'Any time' },
@@ -13,6 +14,13 @@ const comparison = [
 ];
 
 export function Features() {
+  useSeo({
+    title: 'Voice Agent Features',
+    description:
+      'See how Voxa handles natural conversations, 24/7 answering, human handoff, phone and WhatsApp channels, analytics, and secure call data.',
+    path: '/features',
+  });
+
   return (
     <>
       <PageHeader

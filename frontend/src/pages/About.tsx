@@ -3,6 +3,7 @@ import { PageHeader } from '../components/marketing/PageHeader';
 import { CtaBanner } from '../components/home/CtaBanner';
 import { Section } from '../components/ui/Section';
 import { Reveal } from '../components/ui/Reveal';
+import { useSeo } from '../hooks/useSeo';
 
 const values = [
   {
@@ -35,6 +36,13 @@ const stats = [
 ];
 
 export function About() {
+  useSeo({
+    title: 'About Voxa',
+    description:
+      'Voxa started in 2024 to fix missed calls and long hold times. Learn why we build voice agents that handle repeat work and leave the important calls to people.',
+    path: '/about',
+  });
+
   return (
     <>
       <PageHeader

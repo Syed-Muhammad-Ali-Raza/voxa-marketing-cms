@@ -4,6 +4,8 @@ import { Container } from '../components/ui/Container';
 import { Spinner } from '../components/ui/Spinner';
 import { useBlog } from '../hooks/useContent';
 import { apiErrorMessage } from '../lib/api';
+import { useSeo } from '../hooks/useSeo';
+import { SITE_NAME, absoluteUrl, assetUrl, routeUrl, OG_IMAGE_PATH } from '../lib/seo';
 
 function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
@@ -12,6 +14,44 @@ function formatDate(iso: string) {
 export function BlogDetail() {
   const { slug = '' } = useParams();
   const { data: post, isLoading, error } = useBlog(slug);
+  const articlePath = `/blog/${slug}`;
+  const articleUrl = routeUrl(articlePath);
+
+  useSeo({
+    title: post?.title ?? 'Voxa Blog',
+    description: post?.description ?? 'Read practical notes about voice agents and call automation from the Voxa team.',
+    path: articlePath,
+    type: post ? 'article' : 'website',
+    image: post?.image ?? OG_IMAGE_PATH,
+    publishedTime: post?.createdAt,
+    modifiedTime: post?.updatedAt,
+    structuredData: post
+      ? {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'BlogPosting',
+              headline: post.title,
+              description: post.description,
+              datePublished: post.createdAt,
+              dateModified: post.updatedAt,
+              mainEntityOfPage: articleUrl,
+              author: { '@type': 'Organization', name: SITE_NAME },
+              publisher: { '@type': 'Organization', name: SITE_NAME },
+              image: absoluteUrl(post.image ?? assetUrl(OG_IMAGE_PATH)),
+            },
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: routeUrl('/') },
+                { '@type': 'ListItem', position: 2, name: 'Blog', item: routeUrl('/blog') },
+                { '@type': 'ListItem', position: 3, name: post.title, item: articleUrl },
+              ],
+            },
+          ],
+        }
+      : undefined,
+  });
 
   return (
     <section className="py-16 sm:py-24">

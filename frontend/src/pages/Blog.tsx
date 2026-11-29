@@ -6,6 +6,7 @@ import { Reveal } from '../components/ui/Reveal';
 import { Spinner } from '../components/ui/Spinner';
 import { Button } from '../components/ui/Button';
 import { useBlogs } from '../hooks/useContent';
+import { useSeo } from '../hooks/useSeo';
 
 function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
@@ -43,6 +44,13 @@ function BlogCard({ post, index }: { post: Blog; index: number }) {
 
 export function Blog() {
   const { data, isLoading } = useBlogs();
+
+  useSeo({
+    title: 'Notes From the Team Building Voice Agents',
+    description:
+      'Practical writing from the Voxa team about voice AI, call automation, support workflows, and what actually works on real calls.',
+    path: '/blog',
+  });
 
   return (
     <>

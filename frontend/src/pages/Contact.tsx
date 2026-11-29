@@ -6,11 +6,19 @@ import { Container } from '../components/ui/Container';
 import { TextArea, TextField } from '../components/ui/Field';
 import { apiErrorMessage } from '../lib/api';
 import { useContactMutation } from '../hooks/useContent';
+import { useSeo } from '../hooks/useSeo';
 
 export function Contact() {
   const [form, setForm] = useState({ name: '', email: '', company: '', message: '' });
   const [sent, setSent] = useState(false);
   const contact = useContactMutation();
+
+  useSeo({
+    title: 'Talk to Our Team',
+    description:
+      'Tell us how many calls your team misses each day. We will show you which ones Voxa could handle and where a person should still step in.',
+    path: '/contact',
+  });
 
   const update = (field: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setForm((f) => ({ ...f, [field]: e.target.value }));

@@ -22,7 +22,7 @@ interface LogoProps {
 
 export function Logo({ className, inverse = false }: LogoProps) {
   return (
-    <Link to="/" className={cn('inline-flex items-center gap-2.5', className)}>
+    <Link to="/" aria-label="Voxa home" className={cn('inline-flex items-center gap-2.5', className)}>
       <span
         className={cn(
           'flex h-8 w-8 items-center justify-center rounded-lg',

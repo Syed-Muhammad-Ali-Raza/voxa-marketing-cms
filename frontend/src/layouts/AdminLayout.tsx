@@ -14,6 +14,7 @@ import {
 import { useAuthStore } from '../store/auth';
 import { Logo } from '../components/marketing/Navbar';
 import { cn } from '../lib/cn';
+import { useSeo } from '../hooks/useSeo';
 
 const nav = [
   { to: '/admin/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -26,6 +27,13 @@ const nav = [
 ];
 
 export function AdminLayout() {
+  useSeo({
+    title: 'Admin CMS',
+    description: 'Private Voxa content dashboard.',
+    path: '/admin',
+    robots: 'noindex,nofollow',
+  });
+
   const token = useAuthStore((s) => s.token);
   const user = useAuthStore((s) => s.user);
   const fetchMe = useAuthStore((s) => s.fetchMe);

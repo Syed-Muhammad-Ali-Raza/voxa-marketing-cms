@@ -9,8 +9,16 @@ import { TestimonialsSection } from '../components/home/TestimonialsSection';
 import { PricingSection } from '../components/home/PricingSection';
 import { FaqSection } from '../components/home/FaqSection';
 import { CtaBanner } from '../components/home/CtaBanner';
+import { useSeo } from '../hooks/useSeo';
 
 export function Home() {
+  useSeo({
+    title: 'AI Voice Agents That Answer Every Call',
+    description:
+      'Voxa picks up the phone, answers real questions, books the next step, and brings your team in when a person is the right call. Natural voice AI for phone, web, and WhatsApp.',
+    path: '/',
+  });
+
   return (
     <>
       <Hero />

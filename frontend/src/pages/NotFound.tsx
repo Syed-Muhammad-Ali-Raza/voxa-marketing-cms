@@ -1,6 +1,13 @@
 import { Button } from '../components/ui/Button';
+import { useSeo } from '../hooks/useSeo';
 
 export function NotFound() {
+  useSeo({
+    title: 'Page Not Found',
+    description: 'The page you were looking for could not be found on the Voxa site.',
+    robots: 'noindex,follow',
+  });
+
   return (
     <div className="flex min-h-[70vh] flex-col items-center justify-center bg-paper px-4 text-center">
       <p className="border-b border-line pb-6 font-mono text-[7rem] font-semibold leading-none tracking-[-0.06em] text-navy sm:text-[9rem]">

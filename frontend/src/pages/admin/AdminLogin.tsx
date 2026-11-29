@@ -5,8 +5,16 @@ import { Logo } from '../../components/marketing/Navbar';
 import { contentApi } from '../../services/content';
 import { useAuthStore } from '../../store/auth';
 import { apiErrorMessage } from '../../lib/api';
+import { useSeo } from '../../hooks/useSeo';
 
 export function AdminLogin() {
+  useSeo({
+    title: 'Admin Login',
+    description: 'Private login for the Voxa content dashboard.',
+    path: '/admin/login',
+    robots: 'noindex,nofollow',
+  });
+
   const [form, setForm] = useState({ email: '', password: '' });
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);

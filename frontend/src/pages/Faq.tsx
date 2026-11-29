@@ -4,9 +4,28 @@ import { Spinner } from '../components/ui/Spinner';
 import { FaqAccordion } from '../components/faq/FaqAccordion';
 import { CtaBanner } from '../components/home/CtaBanner';
 import { useFaqs } from '../hooks/useContent';
+import { useSeo } from '../hooks/useSeo';
 
 export function Faq() {
   const { data, isLoading } = useFaqs();
+
+  useSeo({
+    title: 'Frequently Asked Questions',
+    description:
+      'Get straight answers about Voxa pricing, setup time, supported channels, human handoff, customer data, and whether you need engineers.',
+    path: '/faq',
+    structuredData: data?.length
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: data.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+          })),
+        }
+      : undefined,
+  });
 
   return (
     <>

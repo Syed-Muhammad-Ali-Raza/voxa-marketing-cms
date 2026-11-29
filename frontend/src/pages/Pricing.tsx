@@ -2,6 +2,7 @@ import { PageHeader } from '../components/marketing/PageHeader';
 import { PricingSection } from '../components/home/PricingSection';
 import { CtaBanner } from '../components/home/CtaBanner';
 import { Section } from '../components/ui/Section';
+import { useSeo } from '../hooks/useSeo';
 
 const included = [
   'Official LLM integrations',
@@ -13,6 +14,13 @@ const included = [
 ];
 
 export function Pricing() {
+  useSeo({
+    title: 'Pricing Based on Call Volume',
+    description:
+      'Voxa plans start at 29 dollars per month for 200 call minutes. Every plan includes the full platform, call reports, human handoff, and API access.',
+    path: '/pricing',
+  });
+
   return (
     <>
       <PageHeader

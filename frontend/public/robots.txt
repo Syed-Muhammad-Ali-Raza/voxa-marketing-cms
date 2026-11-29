@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+Sitemap: https://syed-muhammad-ali-raza.github.io/voxa-marketing-cms/sitemap.xml
